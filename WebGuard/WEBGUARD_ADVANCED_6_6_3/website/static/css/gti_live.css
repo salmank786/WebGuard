@@ -1,0 +1,34 @@
+/* WebGuard 5.7.0 - Global Threat Intelligence tabs, live attack layer, Your sites. */
+#threatIntelPanel [hidden]{display:none!important}
+#threatIntelPanel .gt-tabs{display:flex;flex-wrap:wrap;gap:8px}
+#threatIntelPanel .gt-tab{padding:8px 16px;border:1px solid var(--gt-line);border-radius:999px;background:var(--gt-card);color:var(--gt-fg);font-weight:700;font-size:12px;cursor:pointer;box-shadow:none;transform:none}
+#threatIntelPanel .gt-tab:hover{border-color:var(--gt-cy)}
+#threatIntelPanel .gt-tab.is-on{background:var(--gt-cy);border-color:var(--gt-cy);color:var(--c-ebf7914d, #04222a)}
+#threatIntelPanel .gt-sec .gt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container gtp (min-width:640px){#threatIntelPanel .gt-sec .gt-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container gtp (min-width:1200px){#threatIntelPanel .gt-sec .gt-kpis{grid-template-columns:repeat(7,minmax(0,1fr))}}
+#threatIntelPanel .gt-kpi-atk strong.is-bad{color:var(--gt-bad)}
+#threatIntelPanel .gt-sites-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#threatIntelPanel .gt-ok{margin:0 0 8px;color:var(--gt-ok);font-weight:700;font-size:13px}
+#threatIntelPanel .gt-hit{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;margin-bottom:8px;padding:9px 11px;border:1px solid var(--gt-bad);border-radius:8px;background:var(--c-58953dbd, #ffffff0d);font-size:12px}
+#threatIntelPanel .gt-hit-ip{font:700 12px ui-monospace,Consolas,monospace}
+#threatIntelPanel .gt-hit span{color:var(--gt-mute);min-width:0;overflow-wrap:anywhere}
+#threatIntelPanel .gt-hit em{font-style:normal;color:var(--gt-bad);font-weight:700}
+#threatIntelPanel .gt-grade{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+#threatIntelPanel .gt-grade>div{min-width:0}
+#threatIntelPanel .gt-gsite{display:block;font-weight:700;font-size:13px;overflow-wrap:anywhere}
+#threatIntelPanel .gt-g{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--gt-line);font-size:18px;color:var(--gt-fg)}
+#threatIntelPanel .gt-g-a{background:var(--gt-ok);color:var(--c-35af2a4c, #06240f)}
+#threatIntelPanel .gt-g-b{background:var(--c-2d1d3f42, #9be15d);color:var(--t-6a33a877, #10260a)}
+#threatIntelPanel .gt-g-c{background:var(--gt-warn);color:var(--c-326c7ab3, #2a1c00)}
+#threatIntelPanel .gt-g-d,#threatIntelPanel .gt-g-f{background:var(--gt-bad);color:var(--c-1c7986d1, #2d0507)}
+#threatIntelPanel .gt-evlist{max-height:380px;overflow:auto;display:grid;gap:4px}
+#threatIntelPanel .gt-ev{display:grid;grid-template-columns:90px 130px minmax(0,150px) minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-left:3px solid var(--gt-line);font-size:12px}
+#threatIntelPanel .gt-ev.sev-high{border-left-color:var(--gt-bad)}
+#threatIntelPanel .gt-ev.sev-medium{border-left-color:var(--gt-warn)}
+#threatIntelPanel .gt-ev time{color:var(--gt-mute);font:11px ui-monospace,Consolas,monospace}
+#threatIntelPanel .gt-evip{font:700 12px ui-monospace,Consolas,monospace;text-align:left}
+#threatIntelPanel .gt-evtype{color:var(--gt-warn)}
+#threatIntelPanel .gt-evpath{color:var(--gt-mute);font:11px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#threatIntelPanel .gt-evflag{font-style:normal;color:var(--gt-bad);font:700 10px ui-monospace,monospace}
+@media(max-width:760px){#threatIntelPanel .gt-ev{grid-template-columns:1fr 1fr}}

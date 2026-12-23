@@ -1,0 +1,79 @@
+/* WebGuard full-dashboard cyber theme. Active when <html data-theme="cyber"> (default); "Classic blue" toggle in the nav restores the original look.
+   Loaded after dashboard.css, so it only re-colours: no layout, markup or behaviour is changed. */
+html[data-theme="cyber"]{
+ --bg:var(--c-e2c5bac7, #03060c);--bg-soft:var(--c-26623510, #060d18);--panel:var(--c-26623510, #060d18);--panel-2:var(--c-bd99ea67, #0a1626);--line:var(--c-0a248f99, rgba(0,255,156,.42));--line-soft:var(--c-6cf97d03, rgba(0,229,255,.24));
+ --text:var(--c-77c0e43a, #d9fff1);--muted:var(--c-08dfd3a2, #7fd9c4);--subtle:var(--c-fac49537, #4fb8a2);--accent:var(--c-1bceb6e4, #00ff9c);--accent-2:var(--c-91918703, #00e5ff);--accent-soft:var(--c-751f82f4, rgba(0,255,156,.14));
+ --good:var(--c-1bceb6e4, #00ff9c);--warn:var(--c-5e1fd427, #ffd400);--danger:var(--c-34c1ef24, #ff2e93);--yellow:var(--c-5e1fd427, #ffd400);--radius:2px;
+ --hud-mono:"Share Tech Mono","JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace}
+html[data-theme="cyber"] body{font-family:var(--hud-mono);color:var(--text);
+ background:radial-gradient(900px 520px at 8% -10%,var(--c-76b4c442, rgba(0,255,156,.10)),transparent 65%),radial-gradient(800px 480px at 100% 0,var(--c-216dd890, rgba(0,229,255,.10)),transparent 62%),radial-gradient(700px 500px at 50% 110%,var(--c-530653e0, rgba(255,46,147,.07)),transparent 60%),var(--c-e2c5bac7, #03060c)}
+html[data-theme="cyber"] body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+ background:repeating-linear-gradient(0deg,var(--c-229f2f5a, rgba(0,255,156,.035)) 0 1px,transparent 1px 3px)}
+html[data-theme="cyber"] main,html[data-theme="cyber"] header,html[data-theme="cyber"] nav{position:relative;z-index:1}
+html[data-theme="cyber"] .soc-nav{position:sticky;background:var(--c-e5e19dc5, rgba(2,6,10,.94));border-bottom:1px solid var(--line)}
+html[data-theme="cyber"] header{background:var(--c-b11f0c8e, rgba(2,6,10,.85));border-bottom:1px solid var(--line)}
+html[data-theme="cyber"] h1,html[data-theme="cyber"] h2,html[data-theme="cyber"] h3{color:var(--accent);text-shadow:0 0 10px rgba(0,255,156,.55);letter-spacing:.1em;text-transform:uppercase}
+html[data-theme="cyber"] .soc-nav a{background:var(--c-42ed6b35, #02070b);color:var(--accent-2);border:1px solid var(--line-soft);border-radius:2px;text-transform:uppercase;letter-spacing:.08em}
+html[data-theme="cyber"] .soc-nav a:hover{background:var(--accent-2);color:var(--c-377ac52e, #001318);box-shadow:0 0 14px rgba(0,229,255,.6)}
+html[data-theme="cyber"] .panel,html[data-theme="cyber"] .stat,html[data-theme="cyber"] .live-stat,html[data-theme="cyber"] .wg31-deck{
+ background:linear-gradient(160deg,var(--c-27d880ad, rgba(0,20,18,.88)),var(--c-cb2d4e5e, rgba(2,8,14,.94)));border:1px solid var(--line);border-radius:2px;
+ box-shadow:inset 0 0 34px rgba(0,229,255,.05),0 0 20px rgba(0,255,156,.12)}
+html[data-theme="cyber"] .panel:before{border-left-color:var(--accent);border-top-color:var(--accent)}
+html[data-theme="cyber"] .panel:after{border-right-color:var(--accent-2);border-bottom-color:var(--accent-2)}
+html[data-theme="cyber"] .stat strong,html[data-theme="cyber"] .live-stat strong{color:var(--accent);text-shadow:0 0 12px rgba(0,255,156,.6)}
+html[data-theme="cyber"] input,html[data-theme="cyber"] select,html[data-theme="cyber"] textarea{background:var(--c-a862d56f, #02060a);border:1px solid var(--accent-2);color:var(--accent);border-radius:2px;caret-color:var(--accent)}
+html[data-theme="cyber"] input:focus,html[data-theme="cyber"] select:focus,html[data-theme="cyber"] textarea:focus{box-shadow:0 0 0 2px rgba(0,229,255,.3),0 0 16px rgba(0,229,255,.4);background:var(--c-38209166, #030b12)}
+html[data-theme="cyber"] input::placeholder{color:var(--c-1885a5f6, #3f7f78)}
+html[data-theme="cyber"] button{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:2px;text-transform:uppercase;letter-spacing:.1em;text-shadow:0 0 8px rgba(0,255,156,.7);box-shadow:0 0 12px rgba(0,255,156,.28)}
+html[data-theme="cyber"] button:hover:not(:disabled){background:var(--accent);color:var(--c-609a89a6, #03120b);text-shadow:none;box-shadow:0 0 22px rgba(0,255,156,.8);filter:none}
+html[data-theme="cyber"] button.secondary{color:var(--accent-2);border-color:var(--accent-2);box-shadow:0 0 10px rgba(0,229,255,.25);text-shadow:0 0 8px rgba(0,229,255,.6)}
+html[data-theme="cyber"] button.secondary:hover:not(:disabled){background:var(--accent-2);color:var(--c-377ac52e, #001318)}
+html[data-theme="cyber"] th{background:var(--c-76b4c442, rgba(0,255,156,.10));color:var(--accent)}
+html[data-theme="cyber"] td,html[data-theme="cyber"] th{border-bottom-color:var(--line-soft)}
+html[data-theme="cyber"] a{color:var(--accent-2)}
+html[data-theme="cyber"] ::selection{background:var(--accent);color:var(--c-609a89a6, #03120b)}
+html[data-theme="cyber"] ::-webkit-scrollbar{width:10px;height:10px}html[data-theme="cyber"] ::-webkit-scrollbar-thumb{background:var(--c-8fce36f9, rgba(0,255,156,.45));border-radius:0}html[data-theme="cyber"] ::-webkit-scrollbar-track{background:var(--c-a862d56f, #02060a)}
+/* theme toggle */
+.wg-theme-toggle{margin-left:auto;white-space:nowrap;padding:7px 12px;font-size:11px}
+@media(prefers-reduced-motion:reduce){html[data-theme="cyber"] body:before{display:none}}
+
+/* CyberDog branding */
+.wg-brandrow{display:flex;align-items:center;gap:14px}
+.wg-dog{width:64px;height:64px;flex:none;filter:drop-shadow(0 0 8px rgba(0,255,156,.7))}
+.wg-dog .d-main{fill:none;stroke:var(--c-1bceb6e4, #00ff9c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wg-dog .d-sec{fill:none;stroke:var(--c-91918703, #00e5ff);stroke-width:2.5;stroke-linecap:round}
+.wg-dog .d-eye{stroke:var(--c-34c1ef24, #ff2e93);fill:var(--c-7865c559, rgba(255,46,147,.5));stroke-width:2.5;animation:invBlink 4s infinite}
+html[data-theme="cyber"] .brand span{color:var(--accent-2);text-shadow:0 0 12px rgba(0,229,255,.7)}
+@media(max-width:620px){.wg-dog{width:48px;height:48px}}
+
+/* CyberDog hex-badge logo: eyes follow the live status (set by dog-eyes.js via <html data-dog-mood>) */
+html{--eye:var(--c-1bceb6e4, #00ff9c)}
+html[data-dog-mood="watch"]{--eye:var(--c-5e1fd427, #ffd400)}
+html[data-dog-mood="alert"]{--eye:var(--c-34c1ef24, #ff2e93)}
+html[data-dog-mood="idle"]{--eye:var(--c-a23b320a, #6f8f9c)}
+.wg-dog,.inv-dog{filter:drop-shadow(0 0 7px var(--eye));transition:filter .4s}
+.lg-hex{fill:var(--c-e2c5bac7, #03060c);stroke:var(--c-1bceb6e4, #00ff9c);stroke-width:4}
+.lg-ring{fill:none;stroke:var(--c-91918703, #00e5ff);stroke-width:1.5;opacity:.6}
+.lg-head{fill:none;stroke:var(--c-1bceb6e4, #00ff9c);stroke-width:4;stroke-linejoin:round}
+.lg-ear{fill:none;stroke:var(--c-91918703, #00e5ff);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.lg-eye{stroke:var(--eye);fill:var(--eye);fill-opacity:.45;stroke-width:2.5;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:dogBlink 5s infinite;transition:fill .4s,stroke .4s}
+.lg-nose{stroke:var(--c-1bceb6e4, #00ff9c);fill:var(--c-78ea2a41, rgba(0,255,156,.33));stroke-width:2.5;stroke-linejoin:round}
+html[data-dog-mood="alert"] .lg-eye{animation:dogBlink 5s infinite,dogPulse .9s ease-in-out infinite alternate}
+html[data-dog-mood="idle"] .lg-eye{animation:none;fill-opacity:.15}
+@keyframes dogBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes dogPulse{from{fill-opacity:.35}to{fill-opacity:.9}}
+@media(prefers-reduced-motion:reduce){.lg-eye,html[data-dog-mood="alert"] .lg-eye{animation:none}}
+
+/* ---- CyberDog mascot animation (idle life + a one-time "boot" intro on load). Works in every theme. ---- */
+.wg-dog,.inv-dog{animation:dogBoot .9s cubic-bezier(.2,1.6,.4,1) both}
+.lg-ear{transform-box:fill-box;transform-origin:50% 0}
+.lg-ear-l{animation:earTwitchL 6.4s ease-in-out infinite}
+.lg-ear-r{animation:earTwitchR 7.1s ease-in-out infinite .6s}
+.lg-head,.lg-nose{transform-box:fill-box;transform-origin:center;animation:dogBreathe 4.2s ease-in-out infinite}
+.lg-nose{animation-name:dogBreathe,noseGlow;animation-duration:4.2s,2.1s}
+@keyframes dogBoot{0%{opacity:0;transform:scale(.72) rotate(-6deg)}60%{opacity:1;transform:scale(1.06) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes dogBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@keyframes earTwitchL{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-7deg)}94%{transform:rotate(2deg)}}
+@keyframes earTwitchR{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(7deg)}96%{transform:rotate(-2deg)}}
+@keyframes noseGlow{0%,100%{fill-opacity:.33}50%{fill-opacity:.55}}
+@media(prefers-reduced-motion:reduce){.wg-dog,.inv-dog,.lg-ear,.lg-head,.lg-nose{animation:none}}

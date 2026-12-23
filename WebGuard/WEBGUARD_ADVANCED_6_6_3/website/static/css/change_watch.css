@@ -1,0 +1,38 @@
+/* WebGuard 5.9.0 - Change Watch */
+#changeWatchPanel .cw-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+#changeWatchPanel .cw-wrap{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;margin-top:14px}
+@media(max-width:820px){#changeWatchPanel .cw-wrap{grid-template-columns:1fr}}
+#changeWatchPanel .cw-left{display:grid;gap:8px;align-content:start}
+#changeWatchPanel .cw-sub{color:var(--c-09917a79, #94a3c4);margin-bottom:4px}
+#changeWatchPanel .cw-site{display:grid;gap:4px;text-align:left;padding:10px 12px;border:1px solid var(--c-fa42e0df, #233049);border-radius:10px;background:var(--c-f4ba59b9, #0a0f1c);color:var(--c-627ff832, #eef3ff);cursor:pointer;box-shadow:none;transform:none}
+#changeWatchPanel .cw-site.is-on{border-color:var(--c-e40a108c, #22e1ff);background:var(--c-b3d110d1, #10243a)}
+#changeWatchPanel .cw-n{font-size:12px;color:var(--c-fa1b19bd, #3dffb0);font-weight:700}
+#changeWatchPanel .cw-n.is-bad{color:var(--c-aa7670ca, #ff5d8f)}
+#changeWatchPanel .cw-n.is-mute{color:var(--c-09917a79, #94a3c4)}
+#changeWatchPanel .cw-head{display:grid;gap:3px}
+#changeWatchPanel .cw-head small,#changeWatchPanel .cw-meta{color:var(--c-09917a79, #94a3c4);font-size:12px}
+#changeWatchPanel .cw-meta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0 14px}
+#changeWatchPanel .cw-card{padding:12px 14px;margin-bottom:10px;border:1px solid var(--c-fa42e0df, #233049);border-left-width:4px;border-radius:10px;background:var(--c-f4ba59b9, #0a0f1c)}
+#changeWatchPanel .cw-card.sev-high{border-color:var(--c-aa7670ca, #ff5d8f)}
+#changeWatchPanel .cw-card.sev-medium{border-color:var(--c-0077987a, #ffc15a)}
+#changeWatchPanel .cw-card.sev-good{border-color:var(--c-fa1b19bd, #3dffb0)}
+#changeWatchPanel .cw-card.sev-info{border-color:var(--c-09917a79, #94a3c4)}
+#changeWatchPanel .cw-ctop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#changeWatchPanel .cw-tag{font:700 10px ui-monospace,Consolas,monospace;padding:3px 9px;border:1px solid currentColor;border-radius:999px;color:var(--c-09917a79, #94a3c4)}
+#changeWatchPanel .sev-high .cw-tag{color:var(--c-aa7670ca, #ff5d8f)}
+#changeWatchPanel .sev-medium .cw-tag{color:var(--c-0077987a, #ffc15a)}
+#changeWatchPanel .sev-good .cw-tag{color:var(--c-fa1b19bd, #3dffb0)}
+#changeWatchPanel .cw-diff{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:12px}
+#changeWatchPanel .cw-l{font:10px ui-monospace,Consolas,monospace;color:var(--c-09917a79, #94a3c4);align-self:center}
+#changeWatchPanel .cw-diff code{overflow-wrap:anywhere;color:var(--c-09917a79, #94a3c4)}
+#changeWatchPanel .cw-diff code.cw-now{color:var(--c-627ff832, #eef3ff);font-weight:700}
+#changeWatchPanel .cw-why{margin:0 0 10px;color:var(--c-09917a79, #94a3c4);font-size:12px;overflow-wrap:anywhere}
+#changeWatchPanel .cw-row{display:flex;flex-wrap:wrap;gap:8px}
+#changeWatchPanel .cw-btn{padding:6px 14px;border:1px solid var(--c-fa1b19bd, #3dffb0);border-radius:999px;background:transparent;color:var(--c-fa1b19bd, #3dffb0);font-weight:700;font-size:12px;cursor:pointer;box-shadow:none;transform:none}
+#changeWatchPanel .cw-no{background:var(--c-aa7670ca, #ff5d8f);border-color:var(--c-aa7670ca, #ff5d8f);color:var(--t-1c7986d1, #2d0507)}
+#changeWatchPanel .cw-ghost{border-color:var(--c-fa42e0df, #233049);color:var(--c-627ff832, #eef3ff)}
+#changeWatchPanel .cw-ok{color:var(--c-fa1b19bd, #3dffb0);font-weight:700}
+#changeWatchPanel .cw-warn{color:var(--c-0077987a, #ffc15a);font-size:12px}
+#changeWatchPanel .cw-empty{color:var(--c-09917a79, #94a3c4);padding:24px 4px}
+#changeWatchPanel .cw-done{margin-top:14px}
+#changeWatchPanel .cw-done summary{cursor:pointer;color:var(--c-09917a79, #94a3c4);margin-bottom:10px}

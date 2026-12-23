@@ -1,0 +1,61 @@
+/* WebGuard 6.2.0 icon sidebar. The original top tabs stay in the page and are only hidden while the sidebar is on. */
+.ws[hidden],.ws-restore[hidden],.ws-pal[hidden],.ws-it[hidden]{display:none!important}
+.ws{position:fixed;top:0;left:0;bottom:0;width:60px;z-index:60;display:flex;flex-direction:column;background:var(--c-03034f62, #0b1120);border-right:1px solid var(--c-fa42e0df, #233049);padding:10px 8px;box-sizing:border-box;transition:width .22s ease}
+body.wg-side{--wg-sw:60px;padding-left:var(--wg-sw)}
+body.wg-side-open{--wg-sw:230px}
+body.wg-side-open .ws{width:230px}
+body.wg-side #wgTabs{display:none}
+.ws-top{display:flex;align-items:center;gap:10px;padding:2px 3px 12px;overflow:hidden;white-space:nowrap}
+.ws-logo{width:34px;height:34px;flex:none;border-radius:9px;background:var(--c-e40a108c, #22e1ff);color:var(--t-ebf7914d, #04222a);display:flex;align-items:center;justify-content:center;font-weight:800}
+.ws-brand{font-weight:800;color:var(--c-627ff832, #eef3ff);opacity:0;transition:opacity .15s}
+body.wg-side-open .ws-brand{opacity:1}
+.ws-scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;min-height:0}
+.ws-grp{padding:6px 0;border-top:1px solid var(--c-8930b77c, #1b2740)}.ws-grp:first-child{border-top:0}
+.ws-gl{display:block;height:0;overflow:hidden;opacity:0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--c-f91ba3da, #6c7a9c);padding:0 10px;transition:opacity .15s}
+body.wg-side-open .ws-gl{height:auto;opacity:1;padding:4px 10px 6px}
+.ws-bot{border-top:1px solid var(--c-8930b77c, #1b2740);padding-top:6px}
+.ws-it{position:relative;display:flex;align-items:center;gap:12px;width:100%;height:38px;padding:0 10px;margin:1px 0;border:0;border-radius:9px;background:none;color:var(--c-09917a79, #94a3c4);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer;box-shadow:none;transform:none;white-space:nowrap;transition:background .15s,color .15s}
+.ws-it:hover{background:var(--c-fd559f98, #141e33);color:var(--c-627ff832, #eef3ff)}
+.ws-it:focus-visible{outline:2px solid var(--c-e40a108c, #22e1ff);outline-offset:-2px}
+.ws-it.on{background:var(--c-a216385a, #17304a);color:var(--c-e40a108c, #22e1ff)}
+.ws-it.on::before{content:"";position:absolute;left:-8px;top:9px;width:3px;height:20px;border-radius:2px;background:var(--c-e40a108c, #22e1ff)}
+.ws-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ws-lb{overflow:hidden;opacity:0;transition:opacity .15s}
+body.wg-side-open .ws-lb{opacity:1}
+.ws-kbd{margin-left:auto;font-size:10px;color:var(--c-f91ba3da, #6c7a9c);border:1px solid var(--c-fa42e0df, #233049);border-radius:5px;padding:1px 5px;opacity:0}
+body.wg-side-open .ws-kbd{opacity:1}
+.ws-bd{position:absolute;top:3px;left:26px;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--c-aa7670ca, #ff5d8f);color:#fff;font-size:10px;font-weight:800;line-height:15px;text-align:center;box-sizing:border-box}
+body.wg-side-open .ws-bd{position:static;margin-left:auto}
+/* tooltip while labels are hidden */
+body:not(.wg-side-open) .ws-it:hover::after,body:not(.wg-side-open) .ws-it:focus-visible::after{content:attr(data-tip);position:absolute;left:52px;top:6px;background:var(--c-8930b77c, #1b2740);border:1px solid var(--c-1b2d8769, #34405c);color:var(--c-627ff832, #eef3ff);padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;pointer-events:none;z-index:70}
+.ws-restore{position:fixed;left:12px;bottom:12px;z-index:60;padding:7px 14px;border:1px solid var(--c-fa42e0df, #233049);border-radius:999px;background:var(--c-154ae6c3, #0f1626);color:var(--c-e40a108c, #22e1ff);font-size:12px;font-weight:700;cursor:pointer}
+/* quick jump */
+.ws-pal{position:fixed;inset:0;z-index:10000;background:var(--c-ae28ee10, rgba(4,8,16,.62));display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
+.ws-palbox{width:min(520px,calc(100vw - 32px));background:var(--c-154ae6c3, #0f1626);border:1px solid var(--c-29eaa80b, #34507c);border-radius:14px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ws-palbox input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:9px;border:1px solid var(--c-fa42e0df, #233049);background:var(--c-f4ba59b9, #0a0f1c);color:var(--c-627ff832, #eef3ff);font-size:14px}
+.ws-pallist{max-height:50vh;overflow:auto;margin-top:8px}
+.ws-palrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--c-faac9a9f, #c9d4ee);cursor:pointer;font-size:13px}
+.ws-palrow small{margin-left:auto;color:var(--c-f91ba3da, #6c7a9c)}
+.ws-palrow.on,.ws-palrow:hover{background:var(--c-a216385a, #17304a);color:var(--c-e40a108c, #22e1ff)}
+.ws-palempty{margin:10px;color:var(--c-09917a79, #94a3c4);font-size:12px}
+@media (max-width:899px){.ws,.ws-restore{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ws,.ws-it,.ws-lb,.ws-brand,.ws-gl{transition:none!important}}
+html[data-motion="reduced"] .ws,html[data-motion="reduced"] .ws-it,html[data-motion="reduced"] .ws-lb{transition:none!important}
+/* theme switch */
+.wg-theme-fab{position:fixed;right:12px;bottom:12px;z-index:60;padding:7px 14px;border:1px solid var(--c-theme-fab-b,#233049);border-radius:999px;background:var(--c-theme-fab-bg,#0f1626);color:var(--c-theme-fab-fg,#22e1ff);font-size:12px;font-weight:700;cursor:pointer}
+body.wg-side .wg-theme-fab{display:none}
+html[data-mode="light"] .wg-theme-fab{--c-theme-fab-b:#b9c4d6;--c-theme-fab-bg:#ffffff;--c-theme-fab-fg:#0a5c70}
+
+/* Sidebar fix: theme button styles were turning every item into an outlined pill. */
+html body .ws button.ws-it{height:32px;min-height:0;flex:none;margin:1px 0;padding:0 11px;border:0!important;border-radius:7px!important;background:transparent!important;box-shadow:none!important;transform:none!important;color:var(--c-09917a79,#94a3c4)!important;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;justify-content:flex-start}
+html body .ws button.ws-it:hover{background:var(--c-fd559f98,#141e33)!important;color:var(--c-627ff832,#eef3ff)!important}
+html body .ws button.ws-it.on{background:var(--c-a216385a,#17304a)!important;color:var(--c-e40a108c,#22e1ff)!important;font-weight:700}
+html body .ws button.ws-it[hidden]{display:none!important}
+html body .ws .ws-grp{padding:4px 0}
+html body .ws .ws-bot button.ws-it{height:30px}
+/* The theme's own left rail (header) sat underneath the sidebar and peeked out. */
+html body.wg-side>header{display:none!important}
+/* Reserve only the sidebar width, not the old rail width as well. */
+html body.wg-side{padding-left:var(--wg-sw)!important}
+.ws .ws-dog{display:block;width:40px;height:40px;flex:none;margin-left:-3px}
+html body .ws .ws-brand{font-size:14px}

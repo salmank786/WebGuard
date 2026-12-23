@@ -1,0 +1,75 @@
+/* WebGuard 6.0.0 - Threat Intelligence Engine screen */
+#threatEnginePanel .te-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#threatEnginePanel .te-tab,#threatEnginePanel .te-chip{padding:8px 16px;border:1px solid var(--c-fa42e0df, #233049);border-radius:999px;background:var(--c-154ae6c3, #0f1626);color:var(--c-627ff832, #eef3ff);font-weight:700;font-size:12px;cursor:pointer;box-shadow:none;transform:none}
+#threatEnginePanel .te-tab.is-on,#threatEnginePanel .te-chip.is-on{background:var(--c-e40a108c, #22e1ff);border-color:var(--c-e40a108c, #22e1ff);color:var(--t-ebf7914d, #04222a)}
+#threatEnginePanel .te-chip{padding:5px 12px;font-size:11px}
+#threatEnginePanel .te-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+#threatEnginePanel .te-kpi{padding:12px 14px;border:1px solid var(--c-fa42e0df, #233049);border-radius:10px;background:var(--c-154ae6c3, #0f1626)}
+#threatEnginePanel .te-kpi small{display:block;color:var(--c-09917a79, #94a3c4);font-size:11px;margin-bottom:6px}
+#threatEnginePanel .te-kpi b{font-size:22px}
+#threatEnginePanel .is-bad{color:var(--c-aa7670ca, #ff5d8f)}#threatEnginePanel .is-warn{color:var(--c-0077987a, #ffc15a)}#threatEnginePanel .is-ok{color:var(--c-fa1b19bd, #3dffb0)}
+#threatEnginePanel .te-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#threatEnginePanel .te-row{padding:12px 14px;margin-bottom:10px;border:1px solid var(--c-fa42e0df, #233049);border-left-width:4px;border-radius:10px;background:var(--c-f4ba59b9, #0a0f1c)}
+#threatEnginePanel .te-row.l-confirmed{border-color:var(--c-aa7670ca, #ff5d8f)}#threatEnginePanel .te-row.l-suspicious{border-color:var(--c-0077987a, #ffc15a)}#threatEnginePanel .te-row.l-clear{border-color:var(--c-fa1b19bd, #3dffb0)}
+#threatEnginePanel .te-rtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#threatEnginePanel .te-ind{font:700 13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#threatEnginePanel .te-type{color:var(--c-09917a79, #94a3c4);font-size:11px}
+#threatEnginePanel .te-badge{padding:3px 11px;border:1px solid currentColor;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c-09917a79, #94a3c4)}
+#threatEnginePanel .te-badge.l-confirmed{color:var(--c-aa7670ca, #ff5d8f)}#threatEnginePanel .te-badge.l-suspicious{color:var(--c-0077987a, #ffc15a)}#threatEnginePanel .te-badge.l-clear{color:var(--c-fa1b19bd, #3dffb0)}
+#threatEnginePanel .te-score{margin-left:auto;font-size:18px}
+#threatEnginePanel .te-pending{color:var(--c-e40a108c, #22e1ff);font-size:11px}
+#threatEnginePanel .te-seen{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;color:var(--c-09917a79, #94a3c4);font-size:12px}
+#threatEnginePanel .te-sigs{display:flex;flex-wrap:wrap;gap:8px}
+#threatEnginePanel .te-sig{display:inline-grid;gap:1px;padding:5px 10px;border:1px solid var(--c-fa42e0df, #233049);border-radius:10px;font-size:11px;background:var(--c-7a83c484, #0d1424)}
+#threatEnginePanel .te-sig small{color:var(--c-09917a79, #94a3c4);font-size:10px}
+#threatEnginePanel .te-sig.s-listed,#threatEnginePanel .te-sig.s-high{border-color:var(--c-aa7670ca, #ff5d8f)}
+#threatEnginePanel .te-sig.s-medium,#threatEnginePanel .te-sig.s-low{border-color:var(--c-0077987a, #ffc15a)}
+#threatEnginePanel .te-sig.s-clean{border-color:var(--c-fa1b19bd, #3dffb0)}
+#threatEnginePanel .te-tech{margin-top:8px;font:11px ui-monospace,Consolas,monospace;color:var(--c-e40a108c, #22e1ff)}
+#threatEnginePanel .te-act{margin-top:10px}
+#threatEnginePanel .te-btn{display:inline-block;padding:6px 14px;border:1px solid var(--c-e40a108c, #22e1ff);border-radius:999px;background:transparent;color:var(--c-e40a108c, #22e1ff);font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;box-shadow:none;transform:none}
+#threatEnginePanel .te-note,#threatEnginePanel .te-lead{color:var(--c-09917a79, #94a3c4);font-size:12px;line-height:1.5}
+#threatEnginePanel .te-empty{color:var(--c-09917a79, #94a3c4);padding:22px 4px}
+#threatEnginePanel .te-maphead{display:grid;gap:3px;margin-bottom:10px}#threatEnginePanel .te-maphead small{color:var(--c-09917a79, #94a3c4)}
+#threatEnginePanel .te-mapmeta{display:flex;flex-wrap:wrap;gap:16px;color:var(--c-09917a79, #94a3c4);font-size:12px;margin-bottom:8px}
+#threatEnginePanel .te-live{color:var(--c-fa1b19bd, #3dffb0);font-weight:700}
+#threatEnginePanel .te-mapbox{background:var(--c-c205ff35, #070b14);border:1px solid var(--c-fa42e0df, #233049);border-radius:10px;overflow:hidden}
+#threatEnginePanel .te-svg{display:block;width:100%;height:auto}
+#threatEnginePanel .tm-sea{fill:var(--c-c205ff35, #070b14)}#threatEnginePanel .tm-land{fill:var(--c-aa7d95f8, #2a3a58);stroke:var(--c-10cedffd, #3b4f75);stroke-width:.6;vector-effect:non-scaling-stroke}
+#threatEnginePanel .te-legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0;color:var(--c-09917a79, #94a3c4);font-size:11px}
+#threatEnginePanel .te-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}
+#threatEnginePanel .te-legend i.sw{border-radius:3px;width:14px;height:14px;background:var(--c-fa42e0df, #233049)}
+#threatEnginePanel .te-legend i.sw.h1{background:var(--c-0c2b7b1e, #10303a)}#threatEnginePanel .te-legend i.sw.h2{background:var(--c-b99faffc, #3b2f14)}#threatEnginePanel .te-legend i.sw.h3{background:var(--c-d061817c, #4a1a2c)}
+#threatEnginePanel .te-maplist{margin-top:10px}
+#threatEnginePanel .te-mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--c-fa42e0df, #233049);font-size:12px}
+#threatEnginePanel .te-mrow small{color:var(--c-09917a79, #94a3c4)}
+#threatEnginePanel .te-matrix{display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--c-f4ba59b9, #0a0f1c);border:1px solid var(--c-fa42e0df, #233049);border-radius:10px}
+#threatEnginePanel .te-col{flex:0 0 118px;display:grid;gap:6px;align-content:start}
+#threatEnginePanel .te-tac{padding:8px 6px;border:1px solid var(--c-fa42e0df, #233049);border-radius:6px;background:var(--c-7a83c484, #0d1424);color:var(--c-e40a108c, #22e1ff);font-size:10px;font-weight:700;text-align:center;min-height:34px;display:grid;place-items:center}
+#threatEnginePanel .te-tech-cell{display:grid;gap:4px;padding:9px 6px;border:1px solid var(--c-fa42e0df, #233049);border-radius:8px;background:var(--c-7a83c484, #0d1424);color:var(--c-09917a79, #94a3c4);text-align:center;font-size:11px;cursor:pointer;box-shadow:none;transform:none}
+#threatEnginePanel .te-tech-cell code{font-size:10px}#threatEnginePanel .te-tech-cell b{color:inherit;font-size:11px}
+#threatEnginePanel .te-tech-cell.h1{background:var(--c-0c2b7b1e, #10303a);border-color:var(--c-e40a108c, #22e1ff);color:var(--c-627ff832, #eef3ff)}
+#threatEnginePanel .te-tech-cell.h2{background:var(--c-b99faffc, #3b2f14);border-color:var(--c-0077987a, #ffc15a);color:var(--c-627ff832, #eef3ff)}
+#threatEnginePanel .te-tech-cell.h3{background:var(--c-d061817c, #4a1a2c);border-color:var(--c-aa7670ca, #ff5d8f);color:var(--c-627ff832, #eef3ff)}
+#threatEnginePanel .te-tech-cell.is-sel{outline:2px solid var(--c-6aaa006d, #fff);outline-offset:1px}
+#threatEnginePanel .te-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+#threatEnginePanel .te-dcard{padding:14px;border:1px solid var(--c-fa42e0df, #233049);border-radius:10px;background:var(--c-154ae6c3, #0f1626)}
+#threatEnginePanel .te-dh{display:block;color:var(--c-e40a108c, #22e1ff);margin-bottom:6px}
+#threatEnginePanel .te-warn{color:var(--c-0077987a, #ffc15a);font-weight:700;font-size:12px}#threatEnginePanel .te-bad{color:var(--c-aa7670ca, #ff5d8f);font-size:12px}
+#threatEnginePanel .te-ev,#threatEnginePanel .te-todo{font-size:12px;padding:5px 0;color:var(--c-627ff832, #eef3ff);overflow-wrap:anywhere}
+#threatEnginePanel .te-pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+#threatEnginePanel .te-pcard{display:grid;gap:6px;padding:14px;border:1px solid var(--c-fa42e0df, #233049);border-radius:10px;background:var(--c-154ae6c3, #0f1626)}
+#threatEnginePanel .te-pcard small{color:var(--c-09917a79, #94a3c4)}
+#threatEnginePanel .te-st.on{color:var(--c-fa1b19bd, #3dffb0)}#threatEnginePanel .te-st.bad{color:var(--c-0077987a, #ffc15a)}#threatEnginePanel .te-st.off{color:var(--c-09917a79, #94a3c4)}
+#threatEnginePanel .te-link{color:var(--c-e40a108c, #22e1ff);font-size:12px}
+#threatEnginePanel .te-countdown{color:var(--c-09917a79, #94a3c4)}
+#threatEnginePanel .te-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+#threatEnginePanel .te-source{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--c-fa42e0df, #233049);border-radius:10px;background:var(--c-154ae6c3, #0f1626);font-size:12px}
+#threatEnginePanel .te-source small{color:var(--c-09917a79, #94a3c4)}
+#threatEnginePanel .te-source.st-online span{color:var(--c-fa1b19bd, #3dffb0)}#threatEnginePanel .te-source.st-needs_key span{color:var(--c-09917a79, #94a3c4)}#threatEnginePanel .te-source.st-error span{color:var(--c-0077987a, #ffc15a)}
+#threatEnginePanel .te-age{min-width:68px;color:var(--c-e40a108c, #22e1ff);font-weight:700}
+#threatEnginePanel .te-src{padding:1px 8px;border:1px solid var(--c-fa42e0df, #233049);border-radius:999px;color:var(--c-09917a79, #94a3c4)}
+#threatEnginePanel .te-mrow code{overflow-wrap:anywhere}
+#threatEnginePanel .te-pulse{transform-box:fill-box;transform-origin:center;animation:te-ping 1.8s ease-out infinite}
+@keyframes te-ping{0%{transform:scale(.6);opacity:.95}100%{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){#threatEnginePanel .te-pulse{animation:none;opacity:.7}}

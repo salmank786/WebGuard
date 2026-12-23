@@ -1,0 +1,27 @@
+/* Attacker profile, attacker networks and source self-test. Uses the dashboard's existing colour tokens (all themes). */
+html button.atk-ip,html[data-theme] button.atk-ip{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important;min-height:0!important;height:auto!important;border-radius:0!important;
+ color:var(--accent-2)!important;font:inherit!important;font-weight:600!important;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;clip-path:none!important;text-transform:none!important;letter-spacing:normal!important;filter:none!important;transform:none!important}
+html button.atk-ip:hover,html button.atk-ip:focus-visible{text-decoration:underline;filter:none!important;transform:none!important;background:none!important}
+.prof{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--c-5c03de5a, rgba(10,20,37,.45))}
+.prof-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.prof-head h3{margin:0;font-size:15px}
+.prof-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.prof-chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px}
+.prof-chip.warn{border-color:var(--warn);color:var(--warn)}
+.prof-chip.bad{border-color:var(--danger);color:var(--danger)}
+.prof-grid{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:13px;margin:8px 0}
+.prof-grid dt{color:var(--muted)}
+.prof-grid dd{margin:0;overflow-wrap:anywhere}
+.prof-box{border-left:3px solid var(--warn);background:var(--c-b71e1001, rgba(255,194,51,.08));padding:8px 12px;margin:10px 0;font-size:13px}
+.prof-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.prof-small{font-size:12px;color:var(--muted)}
+.net-panel{margin:16px 0}
+.net-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.net-head h3{margin:0;font-size:15px}
+.net-group{border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px;margin:8px 0}
+.net-group.shared{border-color:var(--warn)}
+.net-title{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}
+.net-ips{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13px}
+.st-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.st-pill{display:inline-block;min-width:96px;text-align:center;border-radius:5px;padding:1px 8px;font-size:11px;font-weight:800;color:var(--c-bef032fd, #0b1220)}
+.st-working{background:var(--good,var(--c-1d05a579, #3ee08f))}.st-rate_limited{background:var(--warn)}.st-failed{background:var(--danger)}.st-unexpected_reply{background:var(--c-bc7b6292, #c58bff)}

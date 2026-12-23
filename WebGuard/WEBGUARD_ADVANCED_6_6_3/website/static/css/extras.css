@@ -1,0 +1,106 @@
+/* WebGuard 3.9 extras: attack heatmap, setup checklist, incident handover button. Theme-neutral (uses theme variables). */
+.ox-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ox-note{font-size:12px;margin:12px 0 0}
+.ox-hm{overflow-x:auto;padding-bottom:4px}
+.ox-hm table{border-collapse:separate;border-spacing:3px;width:100%;min-width:640px}
+.ox-hm th{font-weight:500;font-size:10px;color:var(--muted);text-align:center;padding:0;letter-spacing:0;text-transform:none;white-space:nowrap}
+.ox-hm th.ox-day{text-align:start;padding-inline-end:10px;font-size:11px}
+.ox-hm td{height:24px;border-radius:4px;background:var(--c-15fc8a50, rgba(127,150,180,.10));padding:0;min-width:18px}
+.ox-hm td.on{background:var(--accent)}
+.ox-legend{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11px;color:var(--muted)}
+.ox-legend i{display:inline-block;width:18px;height:10px;border-radius:3px;background:var(--accent)}
+.ox-peak{margin:0 0 12px;font-size:13px}
+.ox-ck{display:grid;gap:8px;margin-top:6px}
+.ox-step{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--c-daf329f1, rgba(127,150,180,.05))}
+.ox-step .ox-mark{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.ox-step.done .ox-mark{background:var(--accent);border-color:var(--accent);color:var(--c-bc9f0fcf, #04121a);font-weight:700}
+.ox-step .ox-t{flex:1;min-width:0}.ox-step .ox-t b{display:block;font-size:13px}.ox-step .ox-t span{font-size:12px;color:var(--muted)}
+.ox-hn{margin-inline-start:6px}
+.ox-mapempty{position:absolute;inset:0;z-index:900;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:20px;pointer-events:none;background:var(--c-8de13284, rgba(8,13,23,.55))}
+.ox-mapempty b{font-size:14px;color:var(--text)}.ox-mapempty span{font-size:12px;color:var(--muted);max-width:360px}
+
+/* WebGuard 3.11: live attack map command layer. Theme-neutral (theme variables with fallbacks). */
+.mp-stage{position:relative;display:flex;flex-direction:column;gap:10px}
+.mp-maphost{position:relative;flex:1;min-height:0}
+.mp-deck{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mp-card{padding:12px;border:1px solid var(--line,var(--c-28631ebd, rgba(127,150,180,.3)));border-radius:12px;background:var(--c-dcf5ef01, rgba(127,150,180,.07));min-width:0}
+.mp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13px}
+.mp-level{padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor}
+.mp-l-quiet{color:var(--muted,var(--c-879b7234, #94a3b8))}.mp-l-steady{color:var(--c-de44f5d7, #38bdf8)}.mp-l-elevated{color:var(--c-96480969, #fbbf24)}.mp-l-surge{color:var(--c-b8d837c3, #f87171);animation:mp-throb 1.4s ease-in-out infinite}
+.mp-chart svg{width:100%;height:110px;display:block}
+.mp-axis{stroke:var(--c-d1004426, rgba(127,150,180,.35));stroke-width:1}
+.mp-bar{fill:var(--accent,var(--c-0ed6bb2b, #33c9ff));opacity:.85}.mp-bar.mp-high{fill:var(--c-b8d837c3, #f87171);opacity:.95}
+.mp-tick{font-size:10px;fill:var(--muted,var(--c-879b7234, #94a3b8))}
+.mp-why{font-size:12px;margin-top:6px}
+.mp-empty{font-size:12px;color:var(--muted,var(--c-879b7234, #94a3b8));padding:14px 4px}
+.mp-countries,.mp-leads{display:grid;gap:4px}
+.mp-crow{display:grid;grid-template-columns:20px minmax(0,1fr) 60px auto auto;align-items:center;gap:8px;width:100%;padding:5px 6px;border:1px solid transparent;border-radius:8px;background:none;color:inherit;font-size:12px;text-align:start;cursor:pointer}
+.mp-crow:hover,.mp-crow:focus-visible{border-color:var(--accent,var(--c-0ed6bb2b, #33c9ff));background:var(--c-21d003a2, rgba(127,150,180,.1))}
+.mp-cname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-cbar{height:6px;border-radius:3px;background:var(--c-427aab3a, rgba(127,150,180,.18));overflow:hidden}.mp-cbar i{display:block;height:100%;background:var(--accent,var(--c-0ed6bb2b, #33c9ff))}
+.mp-lead{display:grid;gap:2px;padding:6px 8px;border-left:3px solid var(--c-96480969, #fbbf24);border-radius:4px;background:var(--c-98bd2d95, rgba(251,191,36,.07));font-size:12px;min-width:0}
+.mp-lead b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-on{border-color:var(--c-96480969, #fbbf24)!important;color:var(--c-96480969, #fbbf24)!important}
+.mp-paused{font-size:11px;color:var(--c-96480969, #fbbf24)}
+.mp-stage:fullscreen,.mp-stage.mp-fake-full{background:var(--c-fabcbee2, #050b16);padding:12px;overflow:auto}
+.mp-stage.mp-fake-full{position:fixed;inset:0;z-index:10000}
+.mp-stage:fullscreen #atkMap,.mp-stage.mp-fake-full #atkMap{height:100%!important;min-height:300px}
+.mp-stage:fullscreen .mp-maphost,.mp-stage.mp-fake-full .mp-maphost{flex:1 1 60vh}
+@keyframes mp-throb{50%{opacity:.55}}
+@media(max-width:1000px){.mp-deck{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mp-l-surge{animation:none}}
+.mp-stage:fullscreen,.mp-stage.mp-fake-full{height:100vh;box-sizing:border-box}
+/* theme skins style every <button>; keep the leaderboard rows quiet in all of them */
+.mp-card .mp-crow{background:none!important;box-shadow:none!important;color:inherit!important;font-weight:400;text-shadow:none;transform:none}
+.mp-card .mp-crow:hover,.mp-card .mp-crow:focus-visible{background:var(--c-dfb109f4, rgba(127,150,180,.12))!important;border-color:var(--accent,var(--c-0ed6bb2b, #33c9ff))}
+.mp-card .mp-crow b{font-weight:700}
+
+/* WebGuard 3.12: campaign correlator */
+.cp-panel{margin:12px 0;display:grid;gap:10px}
+.cp-card{padding:12px;border:1px solid var(--line,var(--c-28631ebd, rgba(127,150,180,.3)));border-left:3px solid var(--c-de44f5d7, #38bdf8);border-radius:12px;background:var(--c-c322b45f, rgba(127,150,180,.06));display:grid;gap:8px;min-width:0}
+.cp-card.cp-high{border-left-color:var(--c-b8d837c3, #f87171)}
+.cp-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px}
+.cp-conf{padding:1px 9px;border-radius:999px;border:1px solid currentColor;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c-de44f5d7, #38bdf8)}
+.cp-high .cp-conf{color:var(--c-b8d837c3, #f87171)}
+.cp-chips,.cp-ips,.cp-actions{display:flex;flex-wrap:wrap;gap:6px}
+.cp-ev{margin:0;padding-inline-start:18px;font-size:12px;color:var(--muted,var(--c-879b7234, #94a3b8));display:grid;gap:2px}
+.cp-ip{font-family:ui-monospace,Consolas,monospace;font-size:11px;padding:3px 8px}
+.cp-dl{text-decoration:none;display:inline-block}
+.cp-note,.cp-hint{font-size:11px;margin:0}
+.cp-card a.cp-dl{background:var(--c-dfb109f4, rgba(127,150,180,.12))!important;box-shadow:none!important;color:inherit!important;border:1px solid var(--line,var(--c-d1004426, rgba(127,150,180,.35)));font-weight:500}
+
+
+/* WebGuard 3.13: live threat flow map. Flat and theme-neutral: no glow, uses theme variables with fallbacks. */
+.tf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 8px}
+.tf-head h3{margin:0}
+.tf-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:stretch}
+.tf-stage{border:1px solid var(--line,var(--c-28631ebd, rgba(127,150,180,.3)));border-radius:12px;overflow:hidden;background:var(--c-c322b45f, rgba(127,150,180,.06));min-width:0}
+.tf-stage svg{display:block;width:100%;height:auto}
+.tf-sea{fill:transparent}
+.tf-land{fill:var(--c-2546956d, rgba(127,150,180,.16));stroke:var(--c-9af1c794, rgba(127,150,180,.34));stroke-width:1;stroke-linejoin:round}
+.tf-arc{fill:none;stroke-opacity:.2;stroke-width:1.4}
+.tf-origin{opacity:.9}
+.tf-hub{fill:var(--accent-2,var(--c-de44f5d7, #38bdf8))}
+.tf-ring{fill:none;stroke:var(--accent-2,var(--c-de44f5d7, #38bdf8));stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:tf-ring 3.2s ease-out infinite}
+@keyframes tf-ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+.tf-side{border:1px solid var(--line,var(--c-28631ebd, rgba(127,150,180,.3)));border-radius:12px;background:var(--c-c322b45f, rgba(127,150,180,.06));padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tf-side-title{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,var(--c-879b7234, #94a3b8));padding-bottom:8px;border-bottom:1px solid var(--line,var(--c-28631ebd, rgba(127,150,180,.3)))}
+.tf-list-view{height:260px;overflow:hidden;position:relative}
+.tf-list{list-style:none;margin:0;padding:0}
+.tf-list.tf-scroll{animation:tf-scroll var(--tf-dur,40s) linear infinite}
+.tf-list-view:hover .tf-scroll{animation-play-state:paused}
+@keyframes tf-scroll{to{transform:translateY(-50%)}}
+.tf-row{display:grid;grid-template-columns:10px minmax(0,1.3fr) minmax(0,1fr) 26px;align-items:center;gap:8px;height:30px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.tf-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.tf-ip,.tf-cat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf-cat{color:var(--muted,var(--c-879b7234, #94a3b8))}.tf-cc{text-align:end;color:var(--muted,var(--c-879b7234, #94a3b8))}
+.tf-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted,var(--c-879b7234, #94a3b8));padding-top:8px;border-top:1px solid var(--line,var(--c-28631ebd, rgba(127,150,180,.3)))}
+.tf-leg{display:inline-flex;align-items:center;gap:2px}
+.tf-note{font-size:12px;margin:8px 0 16px}
+@media(max-width:1000px){.tf-wrap{grid-template-columns:1fr}.tf-list-view{height:200px}}
+@media(prefers-reduced-motion:reduce){.tf-ring{animation:none}.tf-list-view{overflow:auto}}
+
+.tf-tail{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-opacity:.9}.tf-head{opacity:.95}
+.tf-hublabel{fill:var(--text,var(--c-627ff832, #eef3ff));font-size:22px;font-weight:600;paint-order:stroke;stroke:var(--c-b4858d92, rgba(5,7,13,.75));stroke-width:4px;pointer-events:none}
+.tf-stage{position:relative}.tf-play{position:absolute;top:8px;right:8px;padding:5px 12px;font-size:12px}
+.tf-row{grid-template-columns:10px minmax(0,1.3fr) minmax(0,1fr) 44px}
