@@ -1,0 +1,71 @@
+/* WebGuard Investigation Engine panel. Uses the dashboard's existing colour tokens. */
+.inv-row{display:grid;grid-template-columns:minmax(220px,2fr) auto auto;gap:12px;align-items:end}
+.inv-mods{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0}
+.inv-mods label{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:600;cursor:pointer}
+.inv-mods input{width:auto;margin:0}
+.inv-tag{font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.inv-tag.active{color:var(--warn);border-color:var(--warn)}
+.inv-sum{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.inv-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--c-98e54a20, rgba(21,35,58,.6));font-size:12px}
+.inv-sev{display:inline-block;min-width:68px;text-align:center;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:800;color:var(--c-bef032fd, #0b1220)}
+.inv-sev.critical{background:var(--c-332a3121, #ff4d6d)}.inv-sev.high{background:var(--danger)}.inv-sev.medium{background:var(--warn)}.inv-sev.low{background:var(--accent-2)}.inv-sev.info{background:var(--c-2627bf39, #8ea3c4)}
+.inv-mod{border:1px solid var(--line-soft);border-radius:12px;margin:10px 0;background:var(--c-f0ffc8ea, rgba(10,20,37,.5))}
+.inv-mod>summary{cursor:pointer;padding:12px 14px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.inv-mod>summary small{font-weight:500}
+.inv-body{padding:0 14px 14px}
+.inv-body ul{margin:8px 0;padding-left:18px}.inv-body li{margin:6px 0}
+.inv-note{color:var(--warn);font-size:12px}
+.inv-pre{white-space:pre-wrap;word-break:break-word;background:var(--c-49b8bcf2, #0a1425);border:1px solid var(--line-soft);border-radius:10px;padding:10px;font-size:12px;max-height:260px;overflow:auto}
+.inv-links a{margin-right:10px;font-size:12px}
+@media(max-width:760px){.inv-row{grid-template-columns:1fr}}
+.inv-links a{color:var(--accent-2)}
+
+/* ---- Cyber theme (scoped to the Investigation Engine panel only) ---- */
+html[data-theme="cyber"] #investigationPanel{--cy-bg:var(--c-097f883d, #04070d);--cy-green:var(--c-1bceb6e4, #00ff9c);--cy-cyan:var(--c-91918703, #00e5ff);--cy-pink:var(--c-34c1ef24, #ff2e93);--cy-amber:var(--c-5e1fd427, #ffd400);--cy-line:var(--c-3ac0a4d5, rgba(0,255,156,.28));
+ --accent:var(--cy-green);--accent-2:var(--cy-cyan);--warn:var(--cy-amber);--danger:var(--cy-pink);--line:var(--cy-line);--line-soft:var(--c-50d8b595, rgba(0,229,255,.2));
+ background:linear-gradient(160deg,var(--c-1fc33db9, #050a12),var(--c-e606ab19, #03060b));border:1px solid var(--cy-green);box-shadow:0 0 0 1px rgba(0,255,156,.12),0 0 28px rgba(0,255,156,.18),inset 0 0 40px rgba(0,229,255,.05);
+ font-family:"Share Tech Mono","JetBrains Mono",ui-monospace,Consolas,monospace}
+html[data-theme="cyber"] #investigationPanel:before{background:linear-gradient(90deg,var(--cy-green),var(--cy-cyan),var(--cy-pink));height:3px;opacity:1}
+html[data-theme="cyber"] #investigationPanel h2,html[data-theme="cyber"] #investigationPanel .eyebrow{color:var(--cy-green);text-shadow:0 0 10px rgba(0,255,156,.65);letter-spacing:.14em;text-transform:uppercase}
+html[data-theme="cyber"] #investigationPanel .muted,html[data-theme="cyber"] #investigationPanel small{color:var(--c-08dfd3a2, #7fd9c4)}
+html[data-theme="cyber"] #investigationPanel input[type=text],html[data-theme="cyber"] #investigationPanel #invTarget{background:var(--c-a862d56f, #02060a);border:1px solid var(--cy-cyan);color:var(--cy-green);caret-color:var(--cy-green);border-radius:2px}
+html[data-theme="cyber"] #investigationPanel #invTarget:focus{box-shadow:0 0 0 2px rgba(0,229,255,.35),0 0 16px rgba(0,229,255,.4)}
+html[data-theme="cyber"] #investigationPanel button{background:transparent;color:var(--cy-green);border:1px solid var(--cy-green);border-radius:2px;text-transform:uppercase;letter-spacing:.12em;text-shadow:0 0 8px rgba(0,255,156,.7);box-shadow:0 0 12px rgba(0,255,156,.3)}
+html[data-theme="cyber"] #investigationPanel button:hover{background:var(--cy-green);color:var(--c-609a89a6, #03120b);text-shadow:none;box-shadow:0 0 22px rgba(0,255,156,.8)}
+html[data-theme="cyber"] #investigationPanel button.secondary{color:var(--cy-cyan);border-color:var(--cy-cyan);box-shadow:0 0 10px rgba(0,229,255,.25);text-shadow:0 0 8px rgba(0,229,255,.6)}
+html[data-theme="cyber"] #investigationPanel button.secondary:hover{background:var(--cy-cyan);color:var(--c-377ac52e, #001318)}
+html[data-theme="cyber"] #investigationPanel .inv-chip{border-radius:2px;border-color:var(--cy-cyan);background:var(--c-f570c141, rgba(0,229,255,.06));color:var(--c-ac986da6, #bffcff)}
+html[data-theme="cyber"] #investigationPanel .inv-mod{border-radius:2px;border:1px solid var(--cy-line);border-left:3px solid var(--cy-green);background:var(--c-64d675d0, rgba(0,255,156,.03))}
+html[data-theme="cyber"] #investigationPanel .inv-mod>summary{color:var(--c-c6812d53, #d8fff0)}
+html[data-theme="cyber"] #investigationPanel .inv-sev{border-radius:2px;color:var(--c-a862d56f, #02060a);box-shadow:0 0 10px currentColor}
+html[data-theme="cyber"] #investigationPanel .inv-sev.critical{background:var(--c-3bfe7f52, #ff0055)}html[data-theme="cyber"] #investigationPanel .inv-sev.high{background:var(--cy-pink)}
+html[data-theme="cyber"] #investigationPanel .inv-sev.medium{background:var(--cy-amber)}html[data-theme="cyber"] #investigationPanel .inv-sev.low{background:var(--cy-cyan)}html[data-theme="cyber"] #investigationPanel .inv-sev.info{background:var(--c-a23b320a, #6f8f9c)}
+html[data-theme="cyber"] #investigationPanel .inv-pre{background:var(--c-4fc24b64, #010304);border:1px solid var(--cy-line);color:var(--cy-green);border-radius:2px}
+html[data-theme="cyber"] #investigationPanel .inv-tag.active{color:var(--cy-amber);border-color:var(--cy-amber)}
+html[data-theme="cyber"] #investigationPanel .inv-links a{color:var(--cy-cyan);text-shadow:0 0 8px rgba(0,229,255,.6)}
+html[data-theme="cyber"] #investigationPanel th{background:var(--c-51554e6d, rgba(0,255,156,.1));color:var(--cy-green)}
+html[data-theme="cyber"] #investigationPanel td{border-color:var(--cy-line)}
+html[data-theme="cyber"] #investigationPanel input[type=checkbox]{accent-color:var(--cy-green)}
+
+/* Cyber dog mascot (original artwork) */
+.inv-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.inv-head h2{margin:0}
+.inv-dog{width:84px;height:84px;flex:none;filter:drop-shadow(0 0 8px rgba(0,255,156,.7))}
+.inv-dog .d-main{stroke:var(--c-1bceb6e4, #00ff9c);stroke-width:3}
+.inv-dog .d-sec{stroke:var(--c-91918703, #00e5ff);stroke-width:2.5;opacity:.9}
+.inv-dog .d-eye{stroke:var(--c-34c1ef24, #ff2e93);fill:var(--c-7865c559, rgba(255,46,147,.5));stroke-width:2.5;animation:invBlink 4s infinite}
+@keyframes invBlink{0%,92%,100%{opacity:1}95%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.inv-dog .d-eye{animation:none}}
+
+/* Full-screen mode */
+.inv-head{flex-wrap:wrap}.inv-full{margin-left:auto}
+body.inv-lock{overflow:hidden}
+#investigationPanel.inv-fullscreen{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;overflow:auto;padding:28px clamp(16px,4vw,64px);max-width:none;width:100vw;height:100vh;box-sizing:border-box}
+#investigationPanel.inv-fullscreen .inv-dog{width:110px;height:110px}
+#investigationPanel.inv-fullscreen #invOut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px;align-items:start}
+#investigationPanel.inv-fullscreen #invOut>.inv-sum,#investigationPanel.inv-fullscreen #invOut>.inv-links{grid-column:1/-1}
+#investigationPanel.inv-fullscreen .inv-mod{margin:0}
+#investigationPanel.inv-fullscreen .inv-pre{max-height:420px}
+#investigationPanel.inv-fullscreen .inv-row{grid-template-columns:minmax(260px,3fr) auto auto}
+
+html:not([data-theme="cyber"]) #investigationPanel.inv-fullscreen{background:var(--bg)}

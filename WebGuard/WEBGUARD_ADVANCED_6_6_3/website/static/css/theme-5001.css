@@ -1,0 +1,158 @@
+/* WebGuard 5.0.1 flat SOC skin: applied on top of the 2030 template to every tab (Overview, IDS/IPS, Sites, Threat map, Report, Investigate, Incidents).
+   Colours, surfaces and spacing only. No behaviour or data changes. */
+html[data-theme="modern"][data-skin="2030"]{--bg:var(--c-f4ba59b9, #0a0f1c);--panel:var(--c-1b0c9f11, #0f1629);--panel-2:var(--c-c25b0737, #131c33);--line:var(--c-c7782ccd, #1e2a44);--line-soft:var(--c-1d1d5be3, #1a2540);--radius:12px}
+html[data-skin="2030"]{background:var(--c-f4ba59b9, #0a0f1c)}
+html[data-theme="modern"][data-skin="2030"] body::before{display:none}
+html[data-theme="modern"][data-skin="2030"] .panel,html[data-theme="modern"][data-skin="2030"] .stat,html[data-theme="modern"][data-skin="2030"] .live-stat,html[data-theme="modern"][data-skin="2030"] .wg31-deck,html[data-theme="modern"][data-skin="2030"] .wb-card,html[data-theme="modern"][data-skin="2030"] .wg31-card,html[data-theme="modern"][data-skin="2030"] .wg31-kpi,html[data-theme="modern"][data-skin="2030"] .iq-card{
+ background:var(--c-1b0c9f11, #0f1629);border:1px solid var(--c-c7782ccd, #1e2a44);border-radius:12px;box-shadow:none;backdrop-filter:none}
+html[data-theme="modern"][data-skin="2030"] .wb-card:hover,html[data-theme="modern"][data-skin="2030"] .stat:hover,html[data-theme="modern"][data-skin="2030"] .wg31-kpi:hover{transform:none;border-color:var(--c-80010a3d, #2a3a5c);box-shadow:none}
+html[data-theme="modern"][data-skin="2030"] .soc-welcome h1{font-size:22px;font-weight:500;background:none;-webkit-text-fill-color:var(--c-627ff832, #eef3ff);color:var(--c-627ff832, #eef3ff)}
+html[data-theme="modern"][data-skin="2030"] .wb-kpi b{font-size:24px;font-weight:500;background:none;-webkit-text-fill-color:var(--c-627ff832, #eef3ff);color:var(--c-627ff832, #eef3ff)}
+html[data-theme="modern"][data-skin="2030"] .eyebrow{letter-spacing:1.2px;font-size:11px}
+html[data-theme="modern"][data-skin="2030"] .notice{background:var(--c-1b0c9f11, #0f1629);border:1px solid var(--c-c7782ccd, #1e2a44);border-radius:10px}
+html[data-theme="modern"][data-skin="2030"] button{background:transparent;color:var(--c-e40a108c, #22e1ff);border:1px solid var(--c-e40a108c, #22e1ff);box-shadow:none;font-weight:500}
+html[data-theme="modern"][data-skin="2030"] button:hover:not(:disabled){background:var(--c-c142453e, rgba(34,225,255,.10));color:var(--c-e40a108c, #22e1ff);box-shadow:none;transform:none}
+html[data-theme="modern"][data-skin="2030"] button.secondary{background:transparent;color:var(--c-09917a79, #94a3c4);border:1px solid var(--c-80010a3d, #2a3a5c)}
+html[data-theme="modern"][data-skin="2030"] button.secondary:hover:not(:disabled){background:var(--c-bbbc8613, rgba(255,255,255,.06));color:var(--c-627ff832, #eef3ff)}
+html[data-theme="modern"][data-skin="2030"] .soc-quick a:first-child{background:transparent;border:1px solid var(--c-e40a108c, #22e1ff);color:var(--c-e40a108c, #22e1ff)}
+html[data-theme="modern"][data-skin="2030"] input,html[data-theme="modern"][data-skin="2030"] select,html[data-theme="modern"][data-skin="2030"] textarea{background:var(--c-1b0c9f11, #0f1629);border:1px solid var(--c-80010a3d, #2a3a5c);border-radius:10px}
+html[data-theme="modern"][data-skin="2030"] input:focus,html[data-theme="modern"][data-skin="2030"] select:focus,html[data-theme="modern"][data-skin="2030"] textarea:focus{border-color:var(--c-e40a108c, #22e1ff);box-shadow:none}
+html[data-theme="modern"][data-skin="2030"] table{border-collapse:collapse}
+html[data-theme="modern"][data-skin="2030"] th{font-weight:400;color:var(--c-3f4f7ef9, #6c7ba0);text-align:left}
+html[data-theme="modern"][data-skin="2030"] td{border-top:1px solid var(--c-1d1d5be3, #1a2540)}
+html[data-theme="modern"][data-skin="2030"] #atkMap,html[data-theme="modern"][data-skin="2030"] #globalMap,html[data-theme="modern"][data-skin="2030"] #threatMap{border-radius:10px;border:1px solid var(--c-c7782ccd, #1e2a44)}
+@media(min-width:901px){
+ html[data-theme="modern"][data-skin="2030"] header,html[data-theme="modern"][data-skin="2030"] .wg-tabs{background:var(--c-e025d989, #070b15);backdrop-filter:none;border:1px solid var(--c-c7782ccd, #1e2a44);box-shadow:none}
+ html[data-theme="modern"][data-skin="2030"] .wg-brandrow .wg-dog{filter:none}
+ html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab.on{background:var(--c-f0c04f3e, #12263d);box-shadow:none}
+ html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab.on:before{text-shadow:none}
+}
+
+/* 5.0.2 fixes from the Overview / Analyst / Report check */
+/* one dashboard header only: the sidebar already switches Overview / Analyst / Report, so the duplicate in-page "Security Dashboard" header is hidden */
+html body main > section.soc-welcome{display:none!important}
+/* Analyst shows the detailed panels; the Overview summary is not repeated on top of it */
+body.wg-analyst #commandView{display:none}
+/* Report: readable buttons and a clear header on the white sheet */
+body.wg-report #wgReport{border-top:4px solid var(--c-f885d8ac, #0b3a5b);box-shadow:0 1px 0 #d9e0ea}
+body.wg-report #wgReport .wg-report-bar button:not(.secondary){background:var(--c-f885d8ac, #0b3a5b);color:#fff;border:1px solid var(--c-f885d8ac, #0b3a5b)}
+body.wg-report #wgReport .wg-report-bar button:not(.secondary):hover{background:var(--c-8ee356e1, #0f4d79);color:#fff}
+body.wg-report #wgReport .wg-report-eyebrow{color:var(--c-f885d8ac, #0b3a5b)!important;font-weight:600}
+body.wg-report #wgReport h1{font-size:30px;font-weight:600}
+body.wg-report #wgReport h2{color:var(--c-f885d8ac, #0b3a5b)}
+@media print{body.wg-report #wgReport{border-top:0}}
+
+/* sidebar: quick, no blur while it opens, and no bright background when pressed */
+html[data-theme="modern"][data-skin="2030"] header,html[data-theme="modern"][data-skin="2030"] .wg-tabs{
+ transition:width .12s ease-out!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--c-e025d989, #070b15)!important}
+html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab,html[data-theme="modern"][data-skin="2030"] .soc-nav a{transition:background-color .08s linear,color .08s linear!important;transform:none!important;filter:none!important}
+html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab:hover,html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab:focus,html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab:active{background:var(--c-836c70cf, #101a30)!important;color:var(--c-627ff832, #eef3ff)!important;box-shadow:none!important;outline:none}
+html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab.on,html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab.on:hover,html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab.on:focus,html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab.on:active{background:var(--c-f0c04f3e, #12263d)!important;color:var(--c-e40a108c, #22e1ff)!important}
+html[data-theme="modern"][data-skin="2030"] .soc-nav a:hover,html[data-theme="modern"][data-skin="2030"] .soc-nav a:focus,html[data-theme="modern"][data-skin="2030"] .soc-nav a:active{background:var(--c-f0c04f3e, #12263d)!important;color:var(--c-627ff832, #eef3ff)!important;box-shadow:none!important;outline:none}
+html[data-theme="modern"][data-skin="2030"] .soc-nav button.wg-tab:focus-visible,html[data-theme="modern"][data-skin="2030"] .soc-nav a:focus-visible{outline:2px solid var(--c-e40a108c, #22e1ff);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){html[data-theme="modern"][data-skin="2030"] .wg-tabs,html[data-theme="modern"][data-skin="2030"] header{transition:none!important}}
+
+/* IDS / IPS sidebar symbol: a shield drawn as a mask so it renders on every computer and takes the text colour */
+html[data-theme="modern"] .wg-tab[data-tab="security"]:before{content:"";display:inline-block;width:1.05em;height:1.05em;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* IDS / IPS: the two evidence tables use the full width so no column is cut off */
+.dt-box.dt-wide{grid-column:1/-1}
+.dt-table-wrap table{width:100%;min-width:0}
+.dt-table-wrap th,.dt-table-wrap td{padding:10px 8px;vertical-align:top;word-break:break-word}
+.ids-pick{background:transparent;color:var(--c-e40a108c, #22e1ff);border:1px solid var(--c-e40a108c, #22e1ff);border-radius:999px;padding:3px 14px;font-size:12px;cursor:pointer}
+.ids-pick:hover:not(:disabled){background:var(--c-c142453e, rgba(34,225,255,.10))}
+.ids-pick:disabled{color:var(--c-3f4f7ef9, #6c7ba0);border-color:var(--c-80010a3d, #2a3a5c);cursor:not-allowed}
+
+/* Report: professional sheet with header band, summary tiles, clear tables, and download / schedule controls */
+body.wg-report #wgReport{max-width:900px;padding:30px 34px 26px}
+body.wg-report #wgReport .wg-report-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+body.wg-report #wgReport .wg-report-bar button.secondary{background:var(--c-6aaa006d, #fff);color:var(--t-f885d8ac, #0b3a5b);border:1px solid var(--c-e33f2e11, #b7c4d6)}
+body.wg-report #wgReport .wg-report-bar button.secondary:hover{background:var(--c-000770cb, #eef2f8)}
+body.wg-report #wgReport .wg-report-head{background:var(--c-f885d8ac, #0b3a5b);border-radius:12px;padding:22px 26px;margin-bottom:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.wg-report #wgReport .wg-report-head .wg-report-eyebrow{color:var(--c-c5577e40, #9fd8ff)!important;margin:0;letter-spacing:1.4px;font-size:12px;text-transform:uppercase}
+body.wg-report #wgReport .wg-report-head h1{color:var(--c-6aaa006d, #fff);margin:4px 0 6px;font-size:30px}
+body.wg-report #wgReport .wg-report-head .wg-report-meta{color:var(--c-57a4d74c, #cfe3f3);margin:0;font-size:13px}
+body.wg-report #wgReport .wg-report-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 8px}
+body.wg-report #wgReport .wg-report-tile{border:1px solid var(--c-3eb231db, #d9e0ea);border-radius:10px;padding:12px 14px;background:var(--c-455a603e, #f8fafd);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.wg-report #wgReport .wg-report-tile small{display:block;color:var(--c-c0571480, #5b6a82);font-size:12px}
+body.wg-report #wgReport .wg-report-tile b{display:block;font-size:22px;font-weight:600;color:var(--c-b8298e60, #0b2540);margin:2px 0}
+body.wg-report #wgReport .wg-report-tile span{display:block;color:var(--c-c0571480, #5b6a82);font-size:12px}
+body.wg-report #wgReport h2{font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--c-91fd03f6, #dbe5f1)}
+body.wg-report #wgReport .wg-report-tablewrap table{border:1px solid var(--c-3eb231db, #d9e0ea);border-radius:8px;overflow:hidden}
+body.wg-report #wgReport th{background:var(--c-25f60f13, #e8eef7);color:var(--t-c0a09bae, #243b55);font-weight:600;padding:9px 10px}
+body.wg-report #wgReport td{padding:9px 10px}
+body.wg-report #wgReport tbody tr:nth-child(even) td{background:var(--c-455a603e, #f8fafd)}
+body.wg-report #wgReport .wg-sched{border:1px solid var(--c-3eb231db, #d9e0ea);border-radius:10px;background:var(--c-455a603e, #f8fafd);padding:14px 16px;margin:0 0 16px;color:var(--t-c0a09bae, #243b55)}
+body.wg-report #wgReport .wg-sched[hidden]{display:none}
+body.wg-report #wgReport .wg-sched h3{margin:0 0 4px;font-size:16px;color:var(--c-f885d8ac, #0b3a5b)}
+body.wg-report #wgReport .wg-sched p{margin:0 0 10px;font-size:13px;color:var(--c-dc9f9dcd, #4b5b73)}
+body.wg-report #wgReport .wg-sched-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+body.wg-report #wgReport .wg-sched-row label{display:flex;flex-direction:column;font-size:12px;color:var(--c-dc9f9dcd, #4b5b73);gap:3px}
+body.wg-report #wgReport .wg-sched select,body.wg-report #wgReport .wg-sched input{background:var(--c-6aaa006d, #fff);color:var(--t-8eddeb02, #111827);border:1px solid var(--c-e33f2e11, #b7c4d6);border-radius:8px;padding:7px 10px}
+body.wg-report #wgReport .wg-sched-actions{display:flex;gap:8px;flex-wrap:wrap}
+body.wg-report #wgReport .wg-sched-actions button.secondary{background:var(--c-6aaa006d, #fff);color:var(--t-f885d8ac, #0b3a5b);border:1px solid var(--c-e33f2e11, #b7c4d6)}
+body.wg-report #wgReport .wg-sched-status{font-weight:600}
+@media print{body.wg-report #wgReport{max-width:none;padding:0}body.wg-report #wgReport .wg-report-tile{break-inside:avoid}body.wg-report #wgReport table{break-inside:auto}body.wg-report #wgReport tr{break-inside:avoid}}
+body.wg-report #wgReport .wg-report-head .wg-report-meta{color:var(--c-04bdcda6, #d6e8f7)!important;opacity:1!important}
+body.wg-report #wgReport .wg-sched-actions button:not(.secondary){background:var(--c-f885d8ac, #0b3a5b);color:#fff;border:1px solid var(--c-f885d8ac, #0b3a5b)}
+body.wg-report #wgReport .wg-report-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+body.wg-report #wgReport .wg-report-tile b{font-size:20px}
+@media(max-width:760px){body.wg-report #wgReport .wg-report-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+body.wg-report #wgReport .wg-report-head{display:flex;align-items:center;gap:18px}
+body.wg-report #wgReport .wg-report-logo{flex:none;line-height:0}
+body.wg-report #wgReport .wg-report-logo svg{width:64px;height:64px}
+
+/* Alerts bell and panel */
+.wg-bell{position:relative;display:flex;align-items:center;gap:8px}
+.wg-bell svg{flex:none}
+.wg-bell-badge{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--c-aa7670ca, #ff5d8f);color:#fff;font-size:11px;font-weight:600;line-height:18px;text-align:center}
+.wg-bell-badge[hidden]{display:none}
+.wg-bell-panel{position:fixed;left:270px;bottom:20px;z-index:60;width:min(380px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--c-1b0c9f11, #0f1629);color:var(--c-627ff832, #eef3ff);border:1px solid var(--c-80010a3d, #2a3a5c);border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.wg-bell-panel[hidden]{display:none}
+.wg-bell-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.wg-bell-count{color:var(--c-09917a79, #94a3c4);font-size:12px}
+.wg-bell-list{list-style:none;margin:0;padding:0}
+.wg-bell-list li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--c-1d1d5be3, #1a2540)}
+.wg-bell-list li.read{opacity:.65}
+.wg-bell-list b{display:block;font-weight:500;font-size:14px}
+.wg-bell-list small{color:var(--c-09917a79, #94a3c4);font-size:12px}
+.wg-bell-dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.wg-bell-list li.wg-bell-empty{color:var(--c-09917a79, #94a3c4);font-size:13px;display:block}
+.wg-bell-foot{border-top:1px solid var(--c-1d1d5be3, #1a2540);padding-top:10px;margin-top:6px}
+.wg-bell-opt{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--c-8c323c86, #cfd9ee)}
+.wg-bell-msg{margin:6px 0 8px;font-size:12px;color:var(--c-09917a79, #94a3c4);min-height:1em}
+.wg-bell-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.wg-bell-panel{left:10px;bottom:10px}}
+.wg-bell-opt{cursor:pointer}
+.wg-bell-opt input[type=checkbox]{width:18px!important;height:18px;flex:none;margin:0;padding:0;accent-color:var(--c-e40a108c, #22e1ff)}
+.wg-bell-opt span{flex:1}
+
+/* Settings page and sidebar gear symbol */
+html[data-theme="modern"] .wg-tab[data-tab="settings"]:before{content:"";display:inline-block;width:1.05em;height:1.05em;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E") center/contain no-repeat}
+#wgSettings{max-width:860px}
+#wgSettings .wg-set-head h1{margin:2px 0 4px;font-size:26px;font-weight:500}
+#wgSettings .wg-set-card{background:var(--c-1b0c9f11, #0f1629);border:1px solid var(--c-c7782ccd, #1e2a44);border-radius:12px;padding:6px 18px 8px;margin-top:14px}
+#wgSettings .wg-set-card h2{font-size:16px;font-weight:500;margin:12px 0 4px}
+#wgSettings .wg-set-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:13px 0;border-top:1px solid var(--c-1d1d5be3, #1a2540)}
+#wgSettings .wg-set-row b{display:block;font-weight:500}
+#wgSettings .wg-set-row small{display:block;color:var(--c-09917a79, #94a3c4);font-size:12px;max-width:520px}
+#wgSettings .wg-set-status{min-height:1.3em;margin:10px 0 0;color:var(--c-fa1b19bd, #3dffb0);font-size:13px}
+#wgSettings .wg-set-pill{border:1px solid var(--c-80010a3d, #2a3a5c);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--c-8c323c86, #cfd9ee);white-space:nowrap}
+#wgSettings select{min-width:170px}
+.wg-switch{position:relative;display:inline-block;width:44px;height:24px;flex:none}
+.wg-switch input{position:absolute;inset:0;width:100%!important;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.wg-switch span{position:absolute;inset:0;border-radius:12px;background:var(--c-80010a3d, #2a3a5c);transition:background .1s}
+.wg-switch span:before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--c-f4ba59b9, #0a0f1c);transition:transform .1s}
+.wg-switch input:checked+span{background:var(--c-e40a108c, #22e1ff)}
+.wg-switch input:checked+span:before{transform:translateX(20px)}
+.wg-switch input:focus-visible+span{outline:2px solid var(--c-e40a108c, #22e1ff);outline-offset:2px}
+html[data-density="compact"] td,html[data-density="compact"] th{padding-top:5px!important;padding-bottom:5px!important}
+html[data-density="compact"] .panel{padding-top:12px;padding-bottom:12px}
+@media(max-width:700px){#wgSettings .wg-set-row{flex-direction:column;align-items:flex-start}}
+#wgSettings select{width:210px;min-width:0;flex:none}
+.wg-bell{justify-content:flex-start}

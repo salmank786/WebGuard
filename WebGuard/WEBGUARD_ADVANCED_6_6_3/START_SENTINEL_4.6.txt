@@ -1,0 +1,24 @@
+WEBGUARD SENTINEL INTELLIGENCE 4.6.2
+
+1. Extract the complete project folder.
+2. Run START_WEBGUARD.bat from the project root.
+3. Open http://127.0.0.1:8787 and select Sentinel 4.6.2.
+4. In Live Attacks, configure a real access-log file or folder and start watching.
+5. Live Attacks and Sentinel receive server-pushed updates when new attack-like log evidence is detected. A 30-second Sentinel snapshot refresh remains as a fallback.
+
+4.6.1 fixes (retained):
+- Keep the selected incident-reconstruction story (source IP + site) selected across refreshes while it remains in the returned data.
+- Keep the selected graph entity selected across refreshes while it remains present.
+- CSV export now uses the active event search, severity and selected-story filters.
+- JSON export includes the filtered timeline and filtered graph view, plus an export_scope record documenting active filters and export time.
+- Graph search and entity-type filters are reflected in the JSON graph section.
+
+No demo events are generated. Sentinel uses the existing configured access-log event memory. If no qualifying real events are available, it displays NO DATA. This is not a clean bill of health. Relationships are correlations only, not attribution. Incident records are shown as separate context unless supported evidence explicitly links them.
+
+Exports contain the filtered records currently returned by the Sentinel API; they are not a substitute for retaining original source logs. Existing event memory may reset when the WebGuard process restarts.
+
+4.6.2 live monitoring improvements:
+- The configured local access-log watcher checks for new lines every 1 second.
+- A persistent Server-Sent Events connection pushes newly detected attack-like events to Live Attacks and Sentinel.
+- The browser reconnects automatically; periodic snapshot refreshes remain as a fallback.
+- This is near-real-time access-log monitoring, not packet capture. Delay depends on the web server log flush behaviour.

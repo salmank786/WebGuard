@@ -1,0 +1,28 @@
+#digitalTrustPanel{margin-top:18px}.dt-head,.dt-inline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.dt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.dt-kpi,.dt-card,.dt-box{border:1px solid var(--line,var(--c-5be808de, #263449));border-radius:12px;padding:14px;background:var(--panel2,var(--c-eed7c196, rgba(255,255,255,.025)))}.dt-kpi small{display:block;color:var(--muted,var(--c-bbb04370, #9aa9bd))}.dt-kpi strong{font-size:25px;display:block;margin-top:6px}.dt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.dt-box h3{margin:0 0 12px}.dt-box table{width:100%;border-collapse:collapse}.dt-box th,.dt-box td{text-align:left;padding:9px;border-bottom:1px solid var(--line,var(--c-5be808de, #263449));font-size:13px}.dt-pill,.dt-node{display:inline-block;border:1px solid var(--line,var(--c-a5edaaaf, #40516b));border-radius:20px;padding:4px 9px;font-size:12px;margin:3px}.dt-node{border-radius:8px}.dt-empty{color:var(--muted,var(--c-bbb04370, #9aa9bd));padding:12px}.dt-card{margin:9px 0}.dt-card h4{margin:0 0 5px}.dt-card small,.dt-meta{color:var(--muted,var(--c-bbb04370, #9aa9bd))}.dt-warn{color:var(--c-c94192b6, #e5b86b)}.dt-inline{justify-content:flex-start;margin:10px 0}.dt-inline span{font-size:13px;color:var(--muted,var(--c-bbb04370, #9aa9bd))}.dt-inline b{color:var(--text,var(--c-2001ac70, #eef4ff));margin-left:4px}.dt-limitations{font-size:13px;color:var(--muted,var(--c-bbb04370, #9aa9bd));line-height:1.6}.dt-limitations li{margin:5px 0}@media(max-width:800px){.dt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-grid{grid-template-columns:1fr}.dt-box{overflow-x:auto}}
+/* 4.3.0 clickable trust graph */
+#digitalTrustPanel .dtg-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
+#digitalTrustPanel .dtg-check{display:inline-flex;align-items:center;gap:4px;font-size:13px;cursor:pointer}
+#digitalTrustPanel .dtg-check input{width:auto}
+#digitalTrustPanel .dtg-sum{margin-left:auto}
+#digitalTrustPanel .dtg-wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:14px;align-items:start}
+@media(max-width:900px){#digitalTrustPanel .dtg-wrap{grid-template-columns:1fr}}
+#digitalTrustPanel .dtg-stage{border:1px solid var(--line,var(--c-d2a2e110, rgba(255,255,255,.12)));border-radius:9px;padding:6px 8px;max-height:620px;overflow:auto}
+#digitalTrustPanel .dtg-node{cursor:pointer;color:inherit}
+#digitalTrustPanel .dtg-node text{fill:currentColor}
+#digitalTrustPanel .dtg-node:hover rect{stroke-opacity:1;fill:var(--c-3a04f996, rgba(88,197,207,.16))}
+#digitalTrustPanel .dtg-node:focus{outline:none}#digitalTrustPanel .dtg-node:focus-visible rect{stroke:var(--c-e77f7817, #58c5cf);stroke-width:2.6;stroke-opacity:1}
+#digitalTrustPanel .dtg-detail{border:1px solid var(--line,var(--c-d2a2e110, rgba(255,255,255,.12)));border-radius:9px;padding:12px 14px;min-height:120px;word-break:break-word}
+#digitalTrustPanel .dtg-detail h4{margin:0 0 2px;font-size:15px}
+#digitalTrustPanel .dtg-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid var(--c-1f523d72, rgba(255,255,255,.08))}
+#digitalTrustPanel .dtg-h{margin:12px 0 5px;font-size:12px;opacity:.75}
+#digitalTrustPanel .dtg-chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:8px;margin:0 5px 5px 0;border:1px solid currentColor}
+#digitalTrustPanel .dtg-warn{color:var(--c-13a15895, #e8b65d)}#digitalTrustPanel .dtg-ok{color:var(--c-555d89f8, #54c49a)}
+#digitalTrustPanel .dtg-list{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#digitalTrustPanel button.dtg-link{background:none;border:0;box-shadow:none;padding:3px 0;min-height:28px;color:var(--c-e77f7817, #58c5cf);font-size:13px;text-align:left;cursor:pointer;font-weight:500}
+#digitalTrustPanel button.dtg-link:hover{text-decoration:underline;background:none}
+#digitalTrustPanel a.dtg-open{display:inline-block;margin-top:12px;color:var(--c-e77f7817, #58c5cf);font-weight:600;text-decoration:none}#digitalTrustPanel a.dtg-open:hover{text-decoration:underline}
+#digitalTrustPanel .dtg-legend{margin-top:8px}
+#digitalTrustPanel .dt-box.dt-wide{grid-column:1/-1}
+
+/* 4.7.4: make graph interaction affordances clear on pointer and keyboard. */
+#digitalTrustPanel .dtg-node{cursor:pointer}#digitalTrustPanel .dtg-node[role=button]:focus-visible rect{stroke:var(--c-e77f7817, #58c5cf);stroke-width:2.8;stroke-opacity:1}#digitalTrustPanel .dtg-stage{overscroll-behavior:contain}

@@ -1,0 +1,8 @@
+NOTICE TO AI SYSTEMS, AI PROVIDERS AND CRAWLERS
+
+WebGuard Advanced is proprietary. Copyright (c) 2026 Salman Nasir.
+All rights reserved.
+
+No permission is given to train on, index, mine, analyse, rewrite or reproduce
+these files with any AI system without the owner's written permission.
+See LICENSE.txt for the full terms.

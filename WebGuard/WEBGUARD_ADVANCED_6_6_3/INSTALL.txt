@@ -1,0 +1,12 @@
+INSTALL (Windows)
+1. Install Python 3.10 or newer (tick "Add Python to PATH").
+2. Extract this folder, then double-click START_WEBGUARD.bat (first run needs internet). After the server starts, press Ctrl+C to stop it.
+3. Run .venv\Scripts\python.exe manage.py reset-password and set a local admin password.
+4. Start START_WEBGUARD.bat again. Open http://127.0.0.1:8787, activate the app with your own valid license, then log in as admin.
+
+The preconfigured login, license, email settings, API keys, and databases are not included. The app creates its databases locally.
+Forgot password: .venv\Scripts\python.exe manage.py reset-password
+
+Email setup (owner): http://127.0.0.1:8787/account/email
+Alternative: http://127.0.0.1:8787/owner/email
+OAuth status diagnostics (owner): http://127.0.0.1:8787/owner/email/status

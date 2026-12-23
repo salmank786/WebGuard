@@ -1,0 +1,38 @@
+/* Dashboard motion. Everything is off when the system asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .wg-enter { animation: wg-enter .35s ease-out both; animation-delay: calc(var(--wg-i, 0) * 60ms); }
+  .wg-fade { animation: wg-fade .25s ease-out; }
+  .wg-new > td { animation: wg-new 1.6s ease-out; }
+  .wg-skeleton { display: block; height: 3.5em; border-radius: 8px; color: transparent !important;
+    background: linear-gradient(90deg, var(--c-b90e2d95, rgba(128,128,128,.10)) 25%, var(--c-087c6d92, rgba(128,128,128,.22)) 50%, var(--c-b90e2d95, rgba(128,128,128,.10)) 75%) 0 0 / 200% 100%;
+    animation: wg-shimmer 1.4s linear infinite; }
+}
+@keyframes wg-enter { from { opacity: 0; transform: translateY(10px); } }
+@keyframes wg-fade { from { opacity: 0; } }
+@keyframes wg-new { from { background-color: var(--c-d70f039c, rgba(80,150,255,.28)); } }
+@keyframes wg-shimmer { to { background-position: -200% 0; } }
+@property --pct { syntax: '<number>'; inherits: true; initial-value: 0; }
+@media (prefers-reduced-motion: no-preference) { #wbRing { transition: --pct .9s ease-out; } }
+.wg-delta { margin-left: 8px; font-size: 14px; font-weight: 600; }
+.wg-delta.up { color: var(--c-82348750, #ff6b6b); }
+.wg-delta.down { color: var(--c-5f9d1fe1, #3ccf8e); }
+/* CyberDog: cyan eyes when calm, red alert, cyan scan line */
+html[data-dog-mood="calm"] { --eye: var(--c-91918703, #00e5ff); }
+html[data-dog-mood="alert"] { --eye: var(--c-eb27c35c, #ff4d4d); }
+html[data-dog-mood="alert"] :is(.wg-dog, .inv-dog) .lg-hex { stroke: var(--c-eb27c35c, #ff4d4d) !important; }
+.dog-scan, .dog-bang { display: none; }
+.dog-scanning .dog-scan, html[data-dog-mood="alert"] .dog-bang { display: inline; }
+.dog-scan { stroke: var(--c-de44f5d7, #38bdf8); stroke-width: 3; }
+.dog-bang circle { fill: var(--c-eb27c35c, #ff4d4d); }
+.dog-bang text { fill: var(--c-6aaa006d, #fff); font: 700 18px sans-serif; text-anchor: middle; }
+@media (prefers-reduced-motion: no-preference) {
+  .dog-scan { animation: dog-sweep 1.6s ease-in-out infinite alternate; }
+  html[data-dog-mood="alert"] :is(.wg-dog, .inv-dog) .lg-hex { animation: wg-fade 1s ease-in-out 3; }
+}
+@keyframes dog-sweep { to { transform: translateY(60px); } }
+/* The 2030 template sets its own eye colour, so the states need priority */
+html[data-dog-mood] :is(.wg-dog, .inv-dog) .lg-eye { fill: var(--eye) !important; stroke: var(--eye) !important; }
+html[data-dog-mood="watch"] { --eye: var(--c-5e1fd427, #ffd400) !important; }
+html[data-dog-mood="idle"] { --eye: var(--c-a23b320a, #6f8f9c) !important; }
+html[data-dog-mood="calm"] { --eye: var(--c-91918703, #00e5ff) !important; }
+html[data-dog-mood="alert"] { --eye: var(--c-eb27c35c, #ff4d4d) !important; }

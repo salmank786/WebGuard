@@ -1,0 +1,88 @@
+/* WebGuard 3.9 - "Template" theme: the SOC sidebar design from the WebGuard Website Template.
+   Applies to the default theme (data-theme="modern"). Cyber and Classic keep their own top-bar layout.
+   Uses logical properties (inline-start/end) so the layout mirrors correctly under dir="rtl". */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+html[data-theme="modern"]{--bg:var(--c-2425b1fe, #080d17);--bg-soft:var(--c-bef032fd, #0b1220);--panel:var(--c-b1363951, #101a29);--panel-2:var(--c-0d1a4ffc, #0d1725);--line:var(--c-0d551e2a, #1e2b3d);--line-soft:var(--c-90d6cab7, #1b2839);
+ --text:var(--c-5870e2ab, #e8eef6);--muted:var(--c-296fed3a, #8493a8);--subtle:var(--c-efd1f38c, #607188);--accent:var(--c-cd737673, #55d6c2);--accent-2:var(--c-fa02c747, #72a9ff);--accent-soft:var(--c-0bb1894b, rgba(85,214,194,.14));
+ --good:var(--c-cd737673, #55d6c2);--warn:var(--c-8d99772f, #f2b766);--danger:var(--c-15db1adb, #f07878);--yellow:var(--c-8d99772f, #f2b766);--radius:12px;--eye:var(--c-cd737673, #55d6c2);--tpl-side:246px}
+html[data-theme="modern"] body{font:14px/1.55 'DM Sans',system-ui,sans-serif;background:var(--bg);padding-inline-start:var(--tpl-side)}
+html[data-theme="modern"] h1,html[data-theme="modern"] h2,html[data-theme="modern"] h3{font-family:'Space Grotesk','DM Sans',sans-serif;letter-spacing:-.02em}
+
+/* ---- Sidebar: brand + navigation ---- */
+html[data-theme="modern"] header{position:fixed;inset-block-start:0;inset-inline-start:0;width:var(--tpl-side);height:92px;box-sizing:border-box;
+ padding:25px 15px 0;background:var(--c-bef032fd, #0b1220);border:0;border-inline-end:1px solid var(--line-soft);backdrop-filter:none;z-index:31;display:block}
+html[data-theme="modern"] header:after,html[data-theme="modern"] header>.muted{display:none}
+html[data-theme="modern"] .wg-brandrow{display:flex;align-items:center;gap:11px;padding:0 9px}
+html[data-theme="modern"] .wg-brandrow .wg-dog{display:block;width:42px;height:42px;flex:none;filter:drop-shadow(0 0 6px rgba(85,214,194,.45))}
+html[data-theme="modern"] .brand{font:700 17px 'Space Grotesk',sans-serif;letter-spacing:-.5px;text-transform:lowercase;color:var(--c-b94693a6, #f1f6fc)}
+html[data-theme="modern"] .brand span{color:var(--c-b94693a6, #f1f6fc)}
+html[data-theme="modern"] .wg-brandrow .muted{font:600 8px 'DM Sans',sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:var(--c-734c4114, #72849a);margin-top:2px}
+
+html[data-theme="modern"] .wg-tabs{position:fixed;inset-block:92px 0;inset-inline-start:0;width:var(--tpl-side);box-sizing:border-box;margin:0;padding:6px 15px 15px;
+ background:var(--c-bef032fd, #0b1220);border:0;border-inline-end:1px solid var(--line-soft);z-index:30;display:flex;flex-direction:column;align-items:stretch;gap:3px;overflow-y:auto;overflow-x:hidden}
+html[data-theme="modern"] .wg-tabs:before{content:"WORKSPACE";font:700 9px 'DM Sans',sans-serif;letter-spacing:1.6px;color:var(--c-efd1f38c, #607188);padding:8px 10px 8px}
+html[data-theme="modern"] .soc-nav button.wg-tab{display:flex;align-items:center;gap:12px;width:100%;height:40px;padding:0 11px;border:0;border-radius:7px;
+ background:transparent;color:var(--c-3b91abbc, #8fa0b5);font:500 12.5px 'DM Sans',sans-serif;text-align:start;box-shadow:none;transform:none}
+html[data-theme="modern"] .soc-nav button.wg-tab:before{width:17px;text-align:center;font-size:17px;color:var(--c-d7357919, #7890a9)}
+html[data-theme="modern"] .soc-nav button.wg-tab:hover{background:var(--c-b4b381f2, #142236);color:var(--c-0ca860d1, #e5eef8);filter:none;box-shadow:none}
+html[data-theme="modern"] .soc-nav button.wg-tab.on{background:var(--c-87f32d1c, #143039);color:var(--c-c6f6c5dc, #83e2d1);box-shadow:inset 2px 0 #55d6c2;border:0}
+html[data-theme="modern"] .soc-nav button.wg-tab.on:before{color:var(--c-594cfb7f, #70ddca)}
+html[data-theme="modern"] .wg-tab[data-tab="overview"]:before{content:"◫"}
+html[data-theme="modern"] .wg-tab[data-tab="attacks"]:before{content:"⌁"}
+html[data-theme="modern"] .wg-tab[data-tab="investigate"]:before{content:"⌕"}
+html[data-theme="modern"] .wg-tab[data-tab="threat"]:before{content:"✳"}
+html[data-theme="modern"] .wg-tab[data-tab="incidents"]:before{content:"◈"}
+html[data-theme="modern"] .wg-tab[data-tab="sites"]:before{content:"▤"}
+html[data-theme="modern"] .wg-tab[data-tab="scanner"]:before{content:"⌘"}
+html[data-theme="modern"] .wg-tabs-gap{flex:1;min-height:12px}
+html[data-theme="modern"] .wg-tabs .wg-cmdbtn,html[data-theme="modern"] .wg-tabs .wg-theme-toggle{width:100%;justify-content:space-between;display:flex;align-items:center;
+ background:var(--c-b1363951, #101a29);border:1px solid var(--c-d7f649b9, #243348);color:var(--c-4d0d0baa, #c9d4e1);font:500 11px 'DM Sans',sans-serif;padding:10px 11px;border-radius:8px;box-shadow:none}
+html[data-theme="modern"] .wg-tabs .wg-theme-toggle{margin-top:6px}
+
+/* ---- Content area ---- */
+html[data-theme="modern"] main{max-width:1500px;margin:0;padding:30px 32px 24px}
+html[data-theme="modern"] .panel,html[data-theme="modern"] .stat,html[data-theme="modern"] .live-stat,html[data-theme="modern"] .wg31-deck,
+html[data-theme="modern"] .wb-card,html[data-theme="modern"] .wg31-card,html[data-theme="modern"] .wg31-kpi{
+ background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:none;backdrop-filter:none}
+html[data-theme="modern"] .soc-welcome{background:transparent;border:0;padding:0 0 6px;box-shadow:none;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+html[data-theme="modern"] .soc-welcome h1{font-size:30px;margin:6px 0 4px;font-weight:600}
+html[data-theme="modern"] .eyebrow{font:600 10px 'DM Sans',sans-serif;letter-spacing:1.8px;color:var(--c-e410fb05, #7e90a7)}
+html[data-theme="modern"] .soc-quick a{background:var(--c-b1363951, #101a29);border:1px solid var(--c-d7f649b9, #243348);color:var(--c-3b55afa6, #dbe6f2);border-radius:8px;padding:9px 14px;font-weight:600;font-size:12px;text-decoration:none}
+html[data-theme="modern"] .soc-quick a:first-child{background:var(--c-c870b31f, #1a7f76);border-color:var(--c-8723eef6, #2b9d92);color:#fff}
+html[data-theme="modern"] .notice{background:var(--c-a06d667f, #0f2a2d);border:1px solid var(--c-2659fa16, #1d4a4d);border-radius:10px;color:var(--c-831e5794, #cfe9e5)}
+
+/* ---- Buttons / inputs / tables ---- */
+html[data-theme="modern"] button{background:var(--c-c870b31f, #1a7f76);color:#fff;border:1px solid var(--c-8723eef6, #2b9d92);border-radius:8px;box-shadow:none;font-weight:600;font-family:'DM Sans',sans-serif}
+html[data-theme="modern"] button:hover:not(:disabled){background:var(--c-ebb0052b, #1f9187);color:#fff;box-shadow:none;transform:none;filter:none}
+html[data-theme="modern"] button.secondary{background:var(--c-b1363951, #101a29);color:var(--c-3b55afa6, #dbe6f2);border:1px solid var(--c-d7f649b9, #243348)}
+html[data-theme="modern"] button.secondary:hover:not(:disabled){background:var(--c-b4b381f2, #142236);color:var(--c-6aaa006d, #fff)}
+html[data-theme="modern"] input,html[data-theme="modern"] select,html[data-theme="modern"] textarea{background:var(--c-0d1a4ffc, #0d1725);border:1px solid var(--c-bf64b154, #253347);border-radius:8px}
+html[data-theme="modern"] input:focus,html[data-theme="modern"] select:focus,html[data-theme="modern"] textarea:focus{border-color:var(--c-cd737673, #55d6c2);box-shadow:0 0 0 3px rgba(85,214,194,.16)}
+html[data-theme="modern"] th{color:var(--c-e410fb05, #7e90a7);font:600 10px 'DM Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+html[data-theme="modern"] .wb-card h4{font:600 10px 'DM Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--c-296fed3a, #8493a8)}
+
+/* ---- Small screens: sidebar becomes a top bar ---- */
+@media(max-width:900px){
+ html[data-theme="modern"] body{padding-inline-start:0}
+ html[data-theme="modern"] header{position:static;width:auto;height:auto;padding:14px 16px 6px;border-inline-end:0}
+ html[data-theme="modern"] .wg-tabs{position:sticky;inset-block-start:0;inset-inline-start:auto;width:auto;flex-direction:row;padding:8px 12px;border-inline-end:0;border-bottom:1px solid var(--line-soft);overflow-x:auto;overflow-y:hidden}
+ html[data-theme="modern"] .wg-tabs:before{display:none}
+ html[data-theme="modern"] .soc-nav button.wg-tab{width:auto;white-space:nowrap}
+ html[data-theme="modern"] .wg-tabs .wg-cmdbtn,html[data-theme="modern"] .wg-tabs .wg-theme-toggle{width:auto;margin:0;white-space:nowrap}
+ html[data-theme="modern"] main{padding:20px 14px}
+}
+html[data-theme="modern"] .brand{white-space:nowrap;font-size:15px}
+html[data-theme="modern"] .wg-brandrow .muted{font-size:7.5px;letter-spacing:1.4px;white-space:nowrap}
+html[data-theme="modern"] .wg-brandrow>div{min-width:0}
+html[data-theme="modern"] .wg-brandrow .wg-dog{width:38px;height:38px}
+html[data-theme="modern"] .wg-brandrow .muted{white-space:normal;line-height:1.35}
+
+/* ---- Maps: dark template look for the Leaflet maps (Live attack map, server locations, threat intelligence) ---- */
+html[data-theme="modern"] #atkMap,html[data-theme="modern"] #globalMap,html[data-theme="modern"] #threatMap{border:1px solid var(--line);border-radius:12px;background:var(--c-bef032fd, #0b1220);overflow:hidden;position:relative}
+html[data-theme="modern"] .leaflet-container{background:var(--c-bef032fd, #0b1220);font-family:'DM Sans',sans-serif}
+html[data-theme="modern"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.92) saturate(.55)}
+html[data-theme="modern"] .leaflet-bar a,html[data-theme="modern"] .leaflet-bar a:hover{background:var(--c-b1363951, #101a29);color:var(--c-3b55afa6, #dbe6f2);border-color:var(--c-d7f649b9, #243348)}
+html[data-theme="modern"] .leaflet-popup-content-wrapper,html[data-theme="modern"] .leaflet-popup-tip{background:var(--c-b1363951, #101a29);color:var(--c-5870e2ab, #e8eef6);border:1px solid var(--c-d7f649b9, #243348);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+html[data-theme="modern"] .leaflet-popup-content-wrapper{border-radius:10px}
+html[data-theme="modern"] .leaflet-control-attribution{background:var(--c-7c9aaf71, rgba(11,18,32,.8))!important;color:var(--c-734c4114, #72849a)}
+html[data-theme="modern"] .leaflet-control-attribution a{color:var(--c-3b91abbc, #8fa0b5)}

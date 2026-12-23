@@ -1,0 +1,14 @@
+WEBGUARD SENTINEL INTELLIGENCE 4.0
+
+1. Extract this complete folder.
+2. Open the website folder in PowerShell.
+3. Install dependencies if needed:
+   py -m pip install -r ..\requirements.txt
+4. Start WebGuard using the supplied START_WEBGUARD.bat in the project root.
+5. Open http://127.0.0.1:8787
+6. In Live Attacks, configure a real access-log file/folder and select Start watching.
+7. Open Sentinel 4.0 in the top navigation.
+
+No sample attack generator or synthetic events are included. Sentinel displays NO DATA until real supported access-log telemetry is observed. The existing AttackMonitor event history is in memory and resets when WebGuard restarts.
+
+This is a development build. The API and Sentinel module were syntax-checked and the three focused Sentinel unit tests passed in the build environment. A full Flask route/integration test could not run in the build environment because Flask is not installed there. Install the project's requirements on the target Windows machine and run the project's test suite before production use.
