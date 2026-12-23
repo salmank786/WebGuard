@@ -1,4 +1,9 @@
-WebGuard Advanced 6.6.3
+# WebGuard Advanced 6.6.3
+
+<p align="center">
+  <img src="WebGuard/WEBGUARD_ADVANCED_6_6_3/website/static/img/cyberdog.svg" alt="WebGuard CyberDog mascot" width="180">
+</p>
+
 Release 5.3 professionally redesigns Global Threat Intelligence while preserving existing feed integrations. See CHANGELOG_5.3.0.md.
 
 WebGuard — Integrated Website Scanner & Orphan Detection
